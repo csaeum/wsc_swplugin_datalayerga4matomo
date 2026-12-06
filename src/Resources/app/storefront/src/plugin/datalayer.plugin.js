@@ -1,4 +1,13 @@
-import Plugin from 'src/plugin-system/plugin.class';
+/*
+ * This file is part of wsc_swplugin_datalayerga4matomo.
+ *
+ * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ *
+ * This source file is subject to the GNU Affero General Public License v3
+ * that is bundled with this source code in the file LICENSE.
+ */
+
+const Plugin = window.PluginBaseClass;
 
 export default class WscDataLayerPlugin extends Plugin {
     static options = {
@@ -24,7 +33,7 @@ export default class WscDataLayerPlugin extends Plugin {
         this._pushCheckoutInfoEvents();
 
         if (this.debug) {
-            console.log('[WSC DataLayer Plugin] Initialized');
+            console.warn('[WSC DataLayer Plugin] Initialized');
         }
     }
 
@@ -529,7 +538,7 @@ export default class WscDataLayerPlugin extends Plugin {
         }
 
         if (this.debug) {
-            console.log('[WSC DataLayer Plugin] Event pushed:', eventData);
+            console.warn('[WSC DataLayer Plugin] Event pushed:', eventData);
         }
     }
 
