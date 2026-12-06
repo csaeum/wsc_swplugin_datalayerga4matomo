@@ -2,10 +2,21 @@
 
 declare(strict_types=1);
 
+/*
+ * This file is part of wsc_swplugin_datalayerga4matomo.
+ *
+ * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ *
+ * This source file is subject to the GNU Affero General Public License v3
+ * that is bundled with this source code in the file LICENSE.
+ */
+
 namespace WSC\WSCPluginSWDatalayerGA4Matomo\Service;
 
 use Psr\Log\LoggerInterface;
 use Shopware\Core\Framework\Context;
+use Shopware\Core\Framework\DataAbstractionLayer\Entity;
+use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsFilter;
@@ -25,6 +36,10 @@ class EventConfigService
     private ?DataLayerEventConfigCollection $cachedConfigs = null;
     private array $additionalEventsQueue = [];
 
+    /**
+     * @param EntityRepository<EntityCollection<Entity>> $eventConfigRepository
+     * @param EntityRepository<EntityCollection<Entity>> $eventFieldRepository
+     */
     public function __construct(
         private readonly EntityRepository $eventConfigRepository,
         private readonly EntityRepository $eventFieldRepository,
@@ -173,7 +188,7 @@ class EventConfigService
             if ($field->isOnEvent() && $field->getEventName()) {
                 $this->additionalEventsQueue[] = [
                     'event' => $field->getEventName(),
-                    $field->getName() => $this->resolveFieldValue($field, $eventData, $contextData)
+                    $field->getName() => $this->resolveFieldValue($field, $eventData, $contextData),
                 ];
             }
         }

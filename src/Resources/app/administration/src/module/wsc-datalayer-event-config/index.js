@@ -1,13 +1,18 @@
+/*
+ * This file is part of wsc_swplugin_datalayerga4matomo.
+ *
+ * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ *
+ * This source file is subject to the GNU Affero General Public License v3
+ * that is bundled with this source code in the file LICENSE.
+ */
+
 import './page/wsc-datalayer-event-config-list';
 import './page/wsc-datalayer-event-config-detail';
 import './page/wsc-datalayer-event-config-snapshots';
 import './component/wsc-datalayer-field-tree';
 import './component/wsc-datalayer-field-detail';
 import './component/wsc-datalayer-tree-item';
-
-import deDE from '../../snippet/de-DE.json';
-import enGB from '../../snippet/en-GB.json';
-import frFR from '../../snippet/fr-FR.json';
 
 Shopware.Module.register('wsc-datalayer-event-config', {
     type: 'plugin',
@@ -17,12 +22,6 @@ Shopware.Module.register('wsc-datalayer-event-config', {
     color: '#ff6b35',
     icon: 'regular-cog',
     favicon: 'icon-module-content.png',
-
-    snippets: {
-        'de-DE': deDE,
-        'en-GB': enGB,
-        'fr-FR': frFR
-    },
 
     routes: {
         list: {

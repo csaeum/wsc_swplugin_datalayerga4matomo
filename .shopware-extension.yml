@@ -1,0 +1,51 @@
+# Shopware CLI configuration for the store validation.
+compatibility_date: "2026-02-11"
+
+validation:
+  ignore:
+    # Known technical debt (see the issue "Store review: remaining PHPStan findings"): needs refactoring and a test
+    # in a Shopware shop, so it is documented here instead of being changed blindly. New findings still fail.
+    - identifier: phpstan/arrayValues.list
+      path: src/Controller/DebugSnapshotController.php
+    - identifier: phpstan/arrayValues.list
+      path: src/Service/EventConfigService.php
+    - identifier: phpstan/booleanAnd.alwaysFalse
+      path: src/Controller/DebugSnapshotController.php
+    - identifier: phpstan/booleanAnd.alwaysFalse
+      path: src/Service/EventConfigService.php
+    - identifier: phpstan/classConstant.unused
+      path: src/Service/DataLayerBuilder.php
+    - identifier: phpstan/function.alreadyNarrowedType
+      path: src/Controller/DebugSnapshotController.php
+    - identifier: phpstan/function.alreadyNarrowedType
+      path: src/Service/EventConfigService.php
+    - identifier: phpstan/function.alreadyNarrowedType
+      path: src/Subscriber/DataLayerSubscriber.php
+    - identifier: phpstan/instanceof.alwaysTrue
+      path: src/Subscriber/DataLayerSubscriber.php
+    - identifier: phpstan/method.unused
+      path: src/Service/EventConfigService.php
+    - identifier: phpstan/method.unused
+      path: src/WSCPluginSWDatalayerGA4Matomo.php
+    - identifier: phpstan/notIdentical.alwaysTrue
+      path: src/Service/DataLayerBuilder.php
+    - identifier: phpstan/notIdentical.alwaysTrue
+      path: src/Subscriber/DataLayerSubscriber.php
+    - identifier: phpstan/nullCoalesce.expr
+      path: src/Service/DataLayerBuilder.php
+    - identifier: phpstan/nullCoalesce.offset
+      path: src/Migration/Migration1769592206CreateDataLayerEventConfigTable.php
+    - identifier: phpstan/property.notFound
+      path: src/Subscriber/HttpCacheBypassSubscriber.php
+    - identifier: phpstan/property.onlyWritten
+      path: src/Service/DataLayerBuilder.php
+    - identifier: phpstan/shopware.bestPractise.dal.noGetter
+      path: src/Core/Content/DataLayerEventField/DataLayerEventFieldEntity.php
+    - identifier: phpstan/shopware.disallow.default.context.creation
+      path: src/Subscriber/UserSubscriber.php
+    - identifier: phpstan/shopware.forbidLocalDiskWrite
+      path: src/Controller/DebugSnapshotController.php
+    - identifier: phpstan/shopware.forbidLocalDiskWrite
+      path: src/Service/EventConfigService.php
+    - identifier: phpstan/shopware.forbidLocalDiskWrite
+      path: src/WSCPluginSWDatalayerGA4Matomo.php

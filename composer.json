@@ -2,16 +2,35 @@
     "name": "wsc/wsc-plugin-sw-datalayer-ga4-matomo",
     "description": "WSC | Google / Matomo Tag Manager - Datalayer",
     "type": "shopware-platform-plugin",
-    "version": "1.5.11",
-    "license": "GPL-3.0-or-later",
+    "version": "2026.12.1",
+    "license": "AGPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "Christian Säum",
+            "email": "Christian.Saeum@Web-SEO-Consulting.eu"
+        }
+    ],
     "require": {
-        "shopware/core": "~6.7.0"
+        "shopware/core": "~6.7.0",
+        "shopware/storefront": "~6.7.0"
     },
     "extra": {
         "shopware-plugin-class": "WSC\\WSCPluginSWDatalayerGA4Matomo\\WSCPluginSWDatalayerGA4Matomo",
         "label": {
             "de-DE": "WSC | Google / Matomo Tag Manager - Datalayer",
             "en-GB": "WSC | Google / Matomo Tag Manager - Datalayer"
+        },
+        "supportLink": {
+            "de-DE": "https://www.Web-SEO-Consulting.eu/support",
+            "en-GB": "https://www.Web-SEO-Consulting.eu/support"
+        },
+        "manufacturerLink": {
+            "de-DE": "https://www.Web-SEO-Consulting.eu",
+            "en-GB": "https://www.Web-SEO-Consulting.eu"
+        },
+        "description": {
+            "de-DE": "Stellt Shopware-Events als DataLayer für Google Tag Manager, Google Analytics 4 und Matomo Tag Manager bereit, mit hierarchisch konfigurierbaren Events und Feldern pro Verkaufskanal.",
+            "en-GB": "Provides Shopware events as a data layer for Google Tag Manager, Google Analytics 4 and Matomo Tag Manager, with hierarchically configurable events and fields per sales channel."
         }
     },
     "autoload": {

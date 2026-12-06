@@ -5,6 +5,7 @@
 {% if (enableOpenpanel == true or enableOpenpanel == 'true') and openpanelScriptUrl and openpanelClientId %}
 <script>
 window.op = window.op || function() {(window.op.q = window.op.q || []).push(arguments);};
+{# nosemgrep: generic.html-templates.security.var-in-script-tag.var-in-script-tag -- value is escaped with the js filter #}
 window.op('init', '{{ openpanelClientId|e('js') }}');
 </script>
 <script async src="{{ openpanelScriptUrl|e('html_attr') }}"></script>

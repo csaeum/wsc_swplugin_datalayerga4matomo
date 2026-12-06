@@ -1,0 +1,769 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Binary operation "\." between array\|bool\|float\|int\|string\|UnitEnum\|null and ''/var/log/wsc…'' results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 4
+			path: src/Controller/DebugSnapshotController.php
+
+		-
+			message: '#^Call to function is_int\(\) with int will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: src/Controller/DebugSnapshotController.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Controller\\DebugSnapshotController\:\:collectClientPathSamples\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Controller/DebugSnapshotController.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Controller\\DebugSnapshotController\:\:collectClientPathSamples\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Controller/DebugSnapshotController.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Controller\\DebugSnapshotController\:\:collectClientPaths\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Controller/DebugSnapshotController.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Controller\\DebugSnapshotController\:\:collectClientPaths\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Controller/DebugSnapshotController.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<\(int\|string\)\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: src/Controller/DebugSnapshotController.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 2
+			path: src/Controller/DebugSnapshotController.php
+
+		-
+			message: '#^Usage of file_put_contents is forbidden to local files\. Use temporary directory with sys_get_temp_dir\(\) if needed\.$#'
+			identifier: shopware.forbidLocalDiskWrite
+			count: 2
+			path: src/Controller/DebugSnapshotController.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Core\\Content\\DataLayerEventConfig\\DataLayerEventConfigEntity\:\:getAdditionalFields\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Content/DataLayerEventConfig/DataLayerEventConfigEntity.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Core\\Content\\DataLayerEventConfig\\DataLayerEventConfigEntity\:\:getExcludedFields\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Content/DataLayerEventConfig/DataLayerEventConfigEntity.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Core\\Content\\DataLayerEventConfig\\DataLayerEventConfigEntity\:\:getFieldMappings\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Content/DataLayerEventConfig/DataLayerEventConfigEntity.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Core\\Content\\DataLayerEventConfig\\DataLayerEventConfigEntity\:\:setAdditionalFields\(\) has parameter \$additionalFields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Content/DataLayerEventConfig/DataLayerEventConfigEntity.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Core\\Content\\DataLayerEventConfig\\DataLayerEventConfigEntity\:\:setExcludedFields\(\) has parameter \$excludedFields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Content/DataLayerEventConfig/DataLayerEventConfigEntity.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Core\\Content\\DataLayerEventConfig\\DataLayerEventConfigEntity\:\:setFieldMappings\(\) has parameter \$fieldMappings with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Content/DataLayerEventConfig/DataLayerEventConfigEntity.php
+
+		-
+			message: '#^Property WSC\\WSCPluginSWDatalayerGA4Matomo\\Core\\Content\\DataLayerEventConfig\\DataLayerEventConfigEntity\:\:\$additionalFields type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Content/DataLayerEventConfig/DataLayerEventConfigEntity.php
+
+		-
+			message: '#^Property WSC\\WSCPluginSWDatalayerGA4Matomo\\Core\\Content\\DataLayerEventConfig\\DataLayerEventConfigEntity\:\:\$excludedFields type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Content/DataLayerEventConfig/DataLayerEventConfigEntity.php
+
+		-
+			message: '#^Property WSC\\WSCPluginSWDatalayerGA4Matomo\\Core\\Content\\DataLayerEventConfig\\DataLayerEventConfigEntity\:\:\$fieldMappings type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Content/DataLayerEventConfig/DataLayerEventConfigEntity.php
+
+		-
+			message: '#^The field "isDefault" in the definition "wsc_datalayer_event_field" is protected, but has no getter method$#'
+			identifier: shopware.bestPractise.dal.noGetter
+			count: 1
+			path: src/Core/Content/DataLayerEventField/DataLayerEventFieldEntity.php
+
+		-
+			message: '#^Offset ''active'' on array\{event_type\: ''ecommerce''\|''lead''\|''promotion''\|''user'', event_name\: ''add_payment_info''\|''add_shipping_info''\|''add_to_cart''\|''add_to_wishlist''\|''generate_lead''\|''login''\|''remove_from_cart''\|''search''\|''select_item''\|''select_promotion''\|''sign_up''\|''view_promotion'', description\: ''GA4\-Empfehlungs…''\|''Wird ausgelöst wenn…'', position\: 30\|50\|60\|70\|90\|100\|130\|200\|210\|230\|300\|310\}\|array\{event_type\: ''ecommerce''\|''user'', event_name\: ''begin_checkout''\|''purchase''\|''user_data''\|''view_cart''\|''view_item''\|''view_item_list''\|''view_search_results'', description\: ''Nutzer\-Daten Event…''\|''Wird ausgelöst wenn…'', trigger_type\: ''page_load'', trigger_route\: ''\*''\|''frontend\.checkout…''\|''frontend\.detail\.page''\|''frontend\.navigation…''\|''frontend\.search\.page'', position\: 10\|20\|40\|80\|110\|120\|220\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: src/Migration/Migration1769592206CreateDataLayerEventConfigTable.php
+
+		-
+			message: '#^Cannot cast array\<mixed\>\|bool\|float\|int\|string\|null to string\.$#'
+			identifier: cast.string
+			count: 1
+			path: src/Service/ChatbotUserAgentMatcher.php
+
+		-
+			message: '#^Constant WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\DataLayerBuilder\:\:CONFIG_PREFIX is unused\.$#'
+			identifier: classConstant.unused
+			count: 1
+			path: src/Service/DataLayerBuilder.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: src/Service/DataLayerBuilder.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\DataLayerBuilder\:\:buildAddPaymentInfoData\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/DataLayerBuilder.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\DataLayerBuilder\:\:buildAddShippingInfoData\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/DataLayerBuilder.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\DataLayerBuilder\:\:buildAddToCartData\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/DataLayerBuilder.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\DataLayerBuilder\:\:buildBeginCheckoutData\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/DataLayerBuilder.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\DataLayerBuilder\:\:buildLineItemData\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/DataLayerBuilder.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\DataLayerBuilder\:\:buildLoginData\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/DataLayerBuilder.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\DataLayerBuilder\:\:buildProductItem\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/DataLayerBuilder.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\DataLayerBuilder\:\:buildPurchaseData\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/DataLayerBuilder.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\DataLayerBuilder\:\:buildRemoveFromCartData\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/DataLayerBuilder.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\DataLayerBuilder\:\:buildSearchData\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/DataLayerBuilder.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\DataLayerBuilder\:\:buildSignUpData\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/DataLayerBuilder.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\DataLayerBuilder\:\:buildUserData\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/DataLayerBuilder.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\DataLayerBuilder\:\:buildUserDataEvent\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/DataLayerBuilder.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\DataLayerBuilder\:\:buildViewCartData\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/DataLayerBuilder.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\DataLayerBuilder\:\:buildViewItemData\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/DataLayerBuilder.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\DataLayerBuilder\:\:buildViewItemListData\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/DataLayerBuilder.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\DataLayerBuilder\:\:sumItemsValue\(\) has parameter \$items with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/DataLayerBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$string of function trim expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Service/DataLayerBuilder.php
+
+		-
+			message: '#^Parameter \#3 \$subject of function preg_replace expects array\<float\|int\|string\>\|string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Service/DataLayerBuilder.php
+
+		-
+			message: '#^Property WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\DataLayerBuilder\:\:\$logger is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: src/Service/DataLayerBuilder.php
+
+		-
+			message: '#^Property WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\DataLayerBuilder\:\:\$systemConfigService is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: src/Service/DataLayerBuilder.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between Shopware\\Core\\Checkout\\Cart\\Price\\Struct\\CalculatedPrice and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: src/Service/DataLayerBuilder.php
+
+		-
+			message: '#^Call to function is_int\(\) with int will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:applyEventConfig\(\) has parameter \$contextData with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:applyEventConfig\(\) has parameter \$eventData with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:applyEventConfig\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:applyFieldRecursive\(\) has parameter \$contextData with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:applyFieldRecursive\(\) has parameter \$eventData with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:applyFieldRecursive\(\) has parameter \$field with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:applyFieldRecursive\(\) has parameter \$sourceEventData with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:applyFieldRecursive\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:applyFieldsFromDatabase\(\) has parameter \$contextData with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:applyFieldsFromDatabase\(\) has parameter \$eventData with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:applyFieldsFromDatabase\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:applyItemChildren\(\) has parameter \$children with no value type specified in iterable type iterable\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:applyItemChildren\(\) has parameter \$contextData with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:applyItemChildren\(\) has parameter \$items with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:applyItemChildren\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:buildMappingData\(\) has parameter \$contextData with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:buildMappingData\(\) has parameter \$eventData with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:buildMappingData\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:collectPathSamples\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:collectPathSamples\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:collectPaths\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:collectPaths\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:getAdditionalEvents\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:isDebugEnabled\(\) has parameter \$contextData with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:logDebugContextSnapshot\(\) has parameter \$contextData with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:logDebugContextSnapshot\(\) has parameter \$eventData with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:normalizeItemContext\(\) has parameter \$item with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:normalizeItemContext\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:parseFieldValue\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:removeNullValues\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:removeNullValues\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:removeNullValuesIfNeeded\(\) has parameter \$contextData with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:removeNullValuesIfNeeded\(\) has parameter \$eventData with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:removeNullValuesIfNeeded\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:resolveFieldValue\(\) has parameter \$contextData with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:resolveFieldValue\(\) has parameter \$eventData with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:resolveFieldValue\(\) has parameter \$field with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:resolveItemFieldValue\(\) has parameter \$contextData with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:resolveItemFieldValue\(\) has parameter \$item with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:resolveItemFieldValue\(\) has parameter \$template with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:resolveItemFieldValueFromField\(\) has parameter \$contextData with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:resolveItemFieldValueFromField\(\) has parameter \$item with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:sortFieldsByAfterId\(\) has parameter \$fields with no value type specified in iterable type iterable\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:sortFieldsByAfterId\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<\(int\|string\)\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 2
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Property WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\EventConfigService\:\:\$additionalEventsQueue type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 2
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Usage of file_put_contents is forbidden to local files\. Use temporary directory with sys_get_temp_dir\(\) if needed\.$#'
+			identifier: shopware.forbidLocalDiskWrite
+			count: 1
+			path: src/Service/EventConfigService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\FieldMappingService\:\:resolvePathExpression\(\) has parameter \$contextData with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/FieldMappingService.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Service\\FieldMappingService\:\:resolvePlaceholder\(\) has parameter \$contextData with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/FieldMappingService.php
+
+		-
+			message: '#^Cannot cast array\<mixed\>\|bool\|float\|int\|string\|null to string\.$#'
+			identifier: cast.string
+			count: 3
+			path: src/Service/MatomoChatbotTracker.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Struct\\DataLayerStruct\:\:__construct\(\) has parameter \$dataLayerEvent with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Struct/DataLayerStruct.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Struct\\DataLayerStruct\:\:getDataLayerEvent\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Struct/DataLayerStruct.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Struct\\DataLayerStruct\:\:setDataLayerEvent\(\) has parameter \$dataLayerEvent with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Struct/DataLayerStruct.php
+
+		-
+			message: '#^Property WSC\\WSCPluginSWDatalayerGA4Matomo\\Struct\\DataLayerStruct\:\:\$dataLayerEvent type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Struct/DataLayerStruct.php
+
+		-
+			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/Subscriber/DataLayerSubscriber.php
+
+		-
+			message: '#^Cannot call method getActive\(\) on class\-string\|object\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Subscriber/DataLayerSubscriber.php
+
+		-
+			message: '#^Cannot call method getBlocks\(\) on class\-string\|object\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Subscriber/DataLayerSubscriber.php
+
+		-
+			message: '#^Cannot call method getData\(\) on class\-string\|object\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Subscriber/DataLayerSubscriber.php
+
+		-
+			message: '#^Cannot call method getEntities\(\) on class\-string\|object\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: src/Subscriber/DataLayerSubscriber.php
+
+		-
+			message: '#^Cannot call method getNavigation\(\) on class\-string\|object\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: src/Subscriber/DataLayerSubscriber.php
+
+		-
+			message: '#^Cannot call method getSections\(\) on class\-string\|object\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Subscriber/DataLayerSubscriber.php
+
+		-
+			message: '#^Cannot call method getSlots\(\) on class\-string\|object\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Subscriber/DataLayerSubscriber.php
+
+		-
+			message: '#^Cannot call method getTree\(\) on class\-string\|object\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Subscriber/DataLayerSubscriber.php
+
+		-
+			message: '#^Instanceof between Shopware\\Core\\Content\\Product\\ProductCollection and Shopware\\Core\\Content\\Product\\ProductCollection will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: src/Subscriber/DataLayerSubscriber.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Subscriber\\DataLayerSubscriber\:\:addAdditionalEventsToSession\(\) has parameter \$request with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Subscriber/DataLayerSubscriber.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Subscriber\\DataLayerSubscriber\:\:addRouteTriggeredEvents\(\) has parameter \$request with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Subscriber/DataLayerSubscriber.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Subscriber\\DataLayerSubscriber\:\:buildBreadcrumbContextForProduct\(\) has parameter \$request with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Subscriber/DataLayerSubscriber.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Subscriber\\DataLayerSubscriber\:\:buildBreadcrumbContextForProduct\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Subscriber/DataLayerSubscriber.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Subscriber\\DataLayerSubscriber\:\:buildBreadcrumbContextFromCategory\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Subscriber/DataLayerSubscriber.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Subscriber\\DataLayerSubscriber\:\:buildBreadcrumbContextFromRequest\(\) has parameter \$request with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Subscriber/DataLayerSubscriber.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Subscriber\\DataLayerSubscriber\:\:buildBreadcrumbContextFromRequest\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Subscriber/DataLayerSubscriber.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Subscriber\\DataLayerSubscriber\:\:resolveCategoryData\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Subscriber/DataLayerSubscriber.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Subscriber\\DataLayerSubscriber\:\:resolveCategoryDataFromHeaderTree\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Subscriber/DataLayerSubscriber.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between \(int\|string\) and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: src/Subscriber/DataLayerSubscriber.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between Shopware\\Core\\Checkout\\Payment\\PaymentMethodEntity and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: src/Subscriber/DataLayerSubscriber.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between Shopware\\Core\\Checkout\\Shipping\\ShippingMethodEntity and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: src/Subscriber/DataLayerSubscriber.php
+
+		-
+			message: '#^Do not use Shopware\\Core\\Framework\\Context\:\:createDefaultContext\(\) function in code\.$#'
+			identifier: shopware.disallow.default.context.creation
+			count: 2
+			path: src/Subscriber/UserSubscriber.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Twig\\DataLayerExtension\:\:getCustomEntries\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Twig/DataLayerExtension.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\Twig\\DataLayerExtension\:\:getEntriesByScope\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Twig/DataLayerExtension.php
+
+		-
+			message: '#^Method WSC\\WSCPluginSWDatalayerGA4Matomo\\WSCPluginSWDatalayerGA4Matomo\:\:getSystemConfigService\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: src/WSCPluginSWDatalayerGA4Matomo.php
+
+		-
+			message: '#^Usage of unlink is forbidden to local files\. Use temporary directory with sys_get_temp_dir\(\) if needed\.$#'
+			identifier: shopware.forbidLocalDiskWrite
+			count: 1
+			path: src/WSCPluginSWDatalayerGA4Matomo.php

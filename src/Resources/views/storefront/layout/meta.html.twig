@@ -26,8 +26,9 @@
         {% endif %}
         </script>
 
-        <script>
+                <script>
         window.wscDispatcherConfig = {
+{# nosemgrep: generic.html-templates.security.var-in-script-tag.var-in-script-tag -- value is escaped with the js filter #}
             matomoTagManagerId: '{{ config('WSCPluginSWDatalayerGA4Matomo.config.matomoTagManagerId')|default('')|e('js') }}',
             matomoTagManagerUrl: '{{ config('WSCPluginSWDatalayerGA4Matomo.config.matomoTagManagerUrl')|default('')|e('js') }}',
             openpanelClientId: '{{ config('WSCPluginSWDatalayerGA4Matomo.config.openpanelClientId')|default('')|e('js') }}',
