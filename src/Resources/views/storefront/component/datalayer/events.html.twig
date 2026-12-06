@@ -1,0 +1,156 @@
+{# Push E-Commerce events from page extensions #}
+{% set dataLayerExtension = page.extensions.wscDataLayer|default(null) %}
+{% set debugEnabled = config('WSCPluginSWDatalayerGA4Matomo.config.wscDataLayerDebug') %}
+
+{% if dataLayerExtension and dataLayerExtension.dataLayer %}
+    {% set dataLayerEvent = dataLayerExtension.dataLayer.dataLayerEvent %}
+    {% set activeRoute = dataLayerExtension.dataLayer.activeRoute %}
+
+    <script>
+    (function() {
+        'use strict';
+
+        var eventData = {{ dataLayerEvent|json_encode(constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_HEX_TAG') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT') b-or constant('JSON_HEX_AMP'))|raw }};
+
+        {% if debugEnabled %}
+        console.log('[WSC DataLayer] Page event for route: {{ activeRoute|e('js') }}', eventData);
+        {% endif %}
+
+        if (typeof window.wscQueueOrPushEvent === 'function') {
+            window.wscQueueOrPushEvent(eventData);
+        }
+    })();
+    </script>
+{% endif %}
+
+{% set requestListingEvent = app.request.attributes.get('wsc_datalayer_listing_event') %}
+{% if not dataLayerExtension and requestListingEvent %}
+    <script>
+    (function() {
+        'use strict';
+
+        var eventData = {{ requestListingEvent|json_encode(constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_HEX_TAG') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT') b-or constant('JSON_HEX_AMP'))|raw }};
+
+        {% if debugEnabled %}
+        console.log('[WSC DataLayer] Listing event from request attributes', eventData);
+        {% endif %}
+
+        if (typeof window.wscQueueOrPushEvent === 'function') {
+            window.wscQueueOrPushEvent(eventData);
+        }
+    })();
+    </script>
+{% endif %}
+
+{% set routeEvents = app.request.attributes.get('wsc_datalayer_route_events', []) %}
+{% if routeEvents|length > 0 %}
+    <script>
+    (function() {
+        'use strict';
+
+        var events = {{ routeEvents|json_encode(constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_HEX_TAG') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT') b-or constant('JSON_HEX_AMP'))|raw }};
+        events.forEach(function(eventData) {
+            {% if debugEnabled %}
+            console.log('[WSC DataLayer] Route-triggered event', eventData);
+            {% endif %}
+
+            if (typeof window.wscQueueOrPushEvent === 'function') {
+                window.wscQueueOrPushEvent(eventData);
+            }
+        });
+    })();
+    </script>
+{% endif %}
+
+{# Handle session-based events (login, signup, add_to_cart, etc.) #}
+{% set loginEvent = app.session.get('wsc_datalayer_login_event') %}
+{% set signupEvent = app.session.get('wsc_datalayer_signup_event') %}
+{% set additionalEvents = app.session.get('wsc_datalayer_events', []) %}
+{% set addToCartEvents = app.session.get('wsc_datalayer_add_to_cart_events', []) %}
+{% set removeFromCartEvents = app.session.get('wsc_datalayer_remove_from_cart_events', []) %}
+
+{% if loginEvent %}
+    <script>
+    (function() {
+        'use strict';
+        var eventData = {{ loginEvent|json_encode(constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_HEX_TAG') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT') b-or constant('JSON_HEX_AMP'))|raw }};
+        {% if debugEnabled %}
+        console.log('[WSC DataLayer] Login event', eventData);
+        {% endif %}
+        if (typeof window.wscQueueOrPushEvent === 'function') {
+            window.wscQueueOrPushEvent(eventData);
+        }
+    })();
+    </script>
+    {% do app.session.remove('wsc_datalayer_login_event') %}
+{% endif %}
+
+{% if signupEvent %}
+    <script>
+    (function() {
+        'use strict';
+        var eventData = {{ signupEvent|json_encode(constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_HEX_TAG') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT') b-or constant('JSON_HEX_AMP'))|raw }};
+        {% if debugEnabled %}
+        console.log('[WSC DataLayer] Sign-up event', eventData);
+        {% endif %}
+        if (typeof window.wscQueueOrPushEvent === 'function') {
+            window.wscQueueOrPushEvent(eventData);
+        }
+    })();
+    </script>
+    {% do app.session.remove('wsc_datalayer_signup_event') %}
+{% endif %}
+
+{% if additionalEvents|length > 0 %}
+    <script>
+    (function() {
+        'use strict';
+        var events = {{ additionalEvents|json_encode(constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_HEX_TAG') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT') b-or constant('JSON_HEX_AMP'))|raw }};
+        events.forEach(function(eventData) {
+            {% if debugEnabled %}
+            console.log('[WSC DataLayer] Additional session event', eventData);
+            {% endif %}
+            if (typeof window.wscQueueOrPushEvent === 'function') {
+                window.wscQueueOrPushEvent(eventData);
+            }
+        });
+    })();
+    </script>
+    {% do app.session.remove('wsc_datalayer_events') %}
+{% endif %}
+
+{% if addToCartEvents|length > 0 %}
+    <script>
+    (function() {
+        'use strict';
+        var events = {{ addToCartEvents|json_encode(constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_HEX_TAG') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT') b-or constant('JSON_HEX_AMP'))|raw }};
+        events.forEach(function(eventData) {
+            {% if debugEnabled %}
+            console.log('[WSC DataLayer] Add to cart event', eventData);
+            {% endif %}
+            if (typeof window.wscQueueOrPushEvent === 'function') {
+                window.wscQueueOrPushEvent(eventData);
+            }
+        });
+    })();
+    </script>
+    {% do app.session.remove('wsc_datalayer_add_to_cart_events') %}
+{% endif %}
+
+{% if removeFromCartEvents|length > 0 %}
+    <script>
+    (function() {
+        'use strict';
+        var events = {{ removeFromCartEvents|json_encode(constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_HEX_TAG') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT') b-or constant('JSON_HEX_AMP'))|raw }};
+        events.forEach(function(eventData) {
+            {% if debugEnabled %}
+            console.log('[WSC DataLayer] Remove from cart event', eventData);
+            {% endif %}
+            if (typeof window.wscQueueOrPushEvent === 'function') {
+                window.wscQueueOrPushEvent(eventData);
+            }
+        });
+    })();
+    </script>
+    {% do app.session.remove('wsc_datalayer_remove_from_cart_events') %}
+{% endif %}

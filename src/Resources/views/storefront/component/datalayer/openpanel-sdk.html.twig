@@ -1,0 +1,11 @@
+{% set enableOpenpanel = config('WSCPluginSWDatalayerGA4Matomo.config.enableOpenpanel') %}
+{% set openpanelScriptUrl = config('WSCPluginSWDatalayerGA4Matomo.config.openpanelScriptUrl')|default('')|trim %}
+{% set openpanelClientId = config('WSCPluginSWDatalayerGA4Matomo.config.openpanelClientId')|default('')|trim %}
+
+{% if (enableOpenpanel == true or enableOpenpanel == 'true') and openpanelScriptUrl and openpanelClientId %}
+<script>
+window.op = window.op || function() {(window.op.q = window.op.q || []).push(arguments);};
+window.op('init', '{{ openpanelClientId|e('js') }}');
+</script>
+<script async src="{{ openpanelScriptUrl|e('html_attr') }}"></script>
+{% endif %}

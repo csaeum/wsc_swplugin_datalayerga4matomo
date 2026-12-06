@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
+
+    <!-- Card 1: Allgemeine DataLayer Einstellungen -->
+    <card>
+        <title>DataLayer Settings</title>
+        <title lang="de-DE">DataLayer Einstellungen</title>
+
+        <input-field type="bool">
+            <name>wscDataLayerGoogle</name>
+            <label>Google DataLayer (window.dataLayer)</label>
+            <label lang="de-DE">Google DataLayer (window.dataLayer)</label>
+            <helpText>Enable Google's dataLayer array for GTM/GA4</helpText>
+            <helpText lang="de-DE">Google's dataLayer Array für GTM/GA4 aktivieren</helpText>
+            <defaultValue>false</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>wscDataLayerDebug</name>
+            <label>Debug Mode</label>
+            <label lang="de-DE">Debug-Modus</label>
+            <helpText>Enable debug output in browser console</helpText>
+            <helpText lang="de-DE">Debug-Ausgabe in der Browser-Konsole aktivieren</helpText>
+            <defaultValue>false</defaultValue>
+        </input-field>
+
+    </card>
+
+    <!-- Card 2: Google Tag Manager -->
+    <card>
+        <title>Google Tag Manager</title>
+        <title lang="de-DE">Google Tag Manager</title>
+
+        <input-field type="bool">
+            <name>wscGoogleGTMEnabled</name>
+            <label>Enable Google Tag Manager</label>
+            <label lang="de-DE">Google Tag Manager aktivieren</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+
+        <input-field type="text">
+            <name>wscGoogleGTMID</name>
+            <label>GTM Container ID</label>
+            <label lang="de-DE">GTM Container-ID</label>
+            <placeholder>GTM-XXXXXXX</placeholder>
+        </input-field>
+
+        <input-field type="bool">
+            <name>wscGoogleServerSideEnabled</name>
+            <label>Enable Server-Side GTM</label>
+            <label lang="de-DE">Server-Side GTM aktivieren</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+
+        <input-field type="url">
+            <name>wscGoogleServerSideURL</name>
+            <label>Server-Side GTM URL</label>
+            <label lang="de-DE">Server-Side GTM URL</label>
+            <placeholder>https://gtm.yourdomain.com</placeholder>
+        </input-field>
+    </card>
+
+    <!-- Card: Matomo AI Chatbot Tracker (serverseitiges KI-Chatbot-Tracking, User-Agent-basiert) -->
+    <card>
+        <title>Matomo AI Chatbot Tracker</title>
+        <title lang="de-DE">Matomo KI-Chatbot-Tracker</title>
+        <title lang="fr-FR">Matomo Traqueur de chatbots IA</title>
+
+        <input-field type="bool">
+            <name>enableChatbotTracking</name>
+            <label>Enable AI Chatbot Tracking</label>
+            <label lang="de-DE">KI-Chatbot-Tracking aktivieren</label>
+            <label lang="fr-FR">Activer le suivi des chatbots IA</label>
+            <helpText>Track AI chatbots that fetch content without rendering (e.g. ChatGPT-User, GPTBot, ClaudeBot, PerplexityBot) server-side via the Matomo HTTP Tracking API, feeding Matomo's Core "BotTracking" plugin ("AI Chatbot Overview" report). Detected by the User-Agent string.</helpText>
+            <helpText lang="de-DE">KI-Chatbots, die Inhalte ohne Rendering abrufen (z. B. ChatGPT-User, GPTBot, ClaudeBot, PerplexityBot), serverseitig über die Matomo HTTP Tracking API erfassen – für Matomos Core-Plugin "BotTracking" ("AI Chatbot Overview"-Report). Erkennung über den User-Agent-String.</helpText>
+            <helpText lang="fr-FR">Suivre les chatbots IA qui récupèrent le contenu sans rendu (p. ex. ChatGPT-User, GPTBot, ClaudeBot, PerplexityBot) côté serveur via l'API HTTP de Matomo, pour le plugin Core « BotTracking » de Matomo (rapport « AI Chatbot Overview »). Détection via la chaîne User-Agent.</helpText>
+            <defaultValue>false</defaultValue>
+        </input-field>
+
+        <input-field type="url">
+            <name>botTrackingMatomoUrl</name>
+            <label>Matomo URL</label>
+            <label lang="de-DE">Matomo-URL</label>
+            <label lang="fr-FR">URL Matomo</label>
+            <helpText>Base URL of your Matomo instance. The plugin sends to {URL}/matomo.php.</helpText>
+            <helpText lang="de-DE">Basis-URL deiner Matomo-Instanz. Das Plugin sendet an {URL}/matomo.php.</helpText>
+            <helpText lang="fr-FR">URL de base de votre instance Matomo. Le plugin envoie vers {URL}/matomo.php.</helpText>
+            <placeholder>https://matomo.example.com</placeholder>
+        </input-field>
+
+        <input-field type="int">
+            <name>botTrackingSiteId</name>
+            <label>Matomo Site ID</label>
+            <label lang="de-DE">Matomo Site-ID</label>
+            <label lang="fr-FR">ID du site Matomo</label>
+            <helpText>Numeric Matomo site ID (idsite) – not the Tag Manager container ID.</helpText>
+            <helpText lang="de-DE">Numerische Matomo Site-ID (idsite) – nicht die Tag-Manager-Container-ID.</helpText>
+            <helpText lang="fr-FR">ID numérique du site Matomo (idsite) – pas l'ID du conteneur Tag Manager.</helpText>
+            <placeholder>1</placeholder>
+        </input-field>
+
+        <input-field type="password">
+            <name>botTrackingTokenAuth</name>
+            <label>Matomo token_auth</label>
+            <label lang="de-DE">Matomo token_auth</label>
+            <label lang="fr-FR">token_auth Matomo</label>
+            <helpText>32-character Matomo auth token. Required to record the bot's real IP and request time (cip/cdt). Keep secret.</helpText>
+            <helpText lang="de-DE">32-stelliges Matomo-Auth-Token. Nötig, um die echte Bot-IP und den echten Request-Zeitpunkt zu setzen (cip/cdt). Geheim halten.</helpText>
+            <helpText lang="fr-FR">Jeton d'authentification Matomo de 32 caractères. Requis pour définir l'IP réelle et l'heure réelle de la requête du bot (cip/cdt). À garder secret.</helpText>
+        </input-field>
+
+        <input-field type="text">
+            <name>botTrackingChatbotSource</name>
+            <label>Integration Source Label</label>
+            <label lang="de-DE">Integrations-Quellbezeichnung</label>
+            <label lang="fr-FR">Étiquette de la source d'intégration</label>
+            <helpText>Value sent as the "source" parameter of Matomo's HTTP Tracking API (custom-integration field, analogous to "Cloudflare"/"CloudFront" in Matomo's own integrations). Defaults to "Shopware" if left empty.</helpText>
+            <helpText lang="de-DE">Wert, der als "source"-Parameter der Matomo HTTP Tracking API gesendet wird (Feld für eigene Integrationen, analog zu "Cloudflare"/"CloudFront" bei Matomos eigenen Integrationen). Standard "Shopware", falls leer gelassen.</helpText>
+            <helpText lang="fr-FR">Valeur envoyée comme paramètre « source » de l'API HTTP Tracking de Matomo (champ pour intégrations personnalisées, analogue à « Cloudflare »/« CloudFront » dans les intégrations propres de Matomo). Par défaut « Shopware » si laissé vide.</helpText>
+            <placeholder>Shopware</placeholder>
+        </input-field>
+
+        <input-field type="text">
+            <name>botTrackingExtraUserAgents</name>
+            <label>Additional Bot User-Agent Fragments</label>
+            <label lang="de-DE">Zusätzliche Bot-User-Agent-Fragmente</label>
+            <label lang="fr-FR">Fragments de user agent de bots supplémentaires</label>
+            <helpText>Comma-separated list of additional user-agent substrings to treat as AI chatbots, in addition to the built-in list (ChatGPT-User, GPTBot, ClaudeBot, PerplexityBot, …).</helpText>
+            <helpText lang="de-DE">Kommagetrennte Liste zusätzlicher User-Agent-Teilstrings, die als KI-Chatbot gelten sollen – zusätzlich zur eingebauten Liste (ChatGPT-User, GPTBot, ClaudeBot, PerplexityBot, …).</helpText>
+            <helpText lang="fr-FR">Liste séparée par des virgules de fragments de user agent supplémentaires à traiter comme chatbots IA, en plus de la liste intégrée (ChatGPT-User, GPTBot, ClaudeBot, PerplexityBot, …).</helpText>
+            <placeholder>MyBot/1.0, AnotherBot</placeholder>
+        </input-field>
+
+        <input-field type="bool">
+            <name>botTrackingDebug</name>
+            <label>AI Chatbot Tracking Debug</label>
+            <label lang="de-DE">KI-Chatbot-Tracking Debug</label>
+            <label lang="fr-FR">Débogage du suivi des chatbots IA</label>
+            <helpText>Log each AI chatbot tracking request (user agent, target URL, Matomo response) to a dedicated log file (wsc_bot_tracking-*.log), independent of Shopware's normal log level.</helpText>
+            <helpText lang="de-DE">Jeden KI-Chatbot-Tracking-Aufruf (User-Agent, Ziel-URL, Matomo-Antwort) in eine eigene Log-Datei schreiben (wsc_bot_tracking-*.log), unabhängig vom normalen Shopware-Log-Level.</helpText>
+            <helpText lang="fr-FR">Consigner chaque requête de suivi de chatbot IA (user agent, URL cible, réponse Matomo) dans un fichier journal dédié (wsc_bot_tracking-*.log), indépendamment du niveau de journalisation normal de Shopware.</helpText>
+            <defaultValue>false</defaultValue>
+        </input-field>
+    </card>
+
+    <!-- Card 3: Cookie Consent Integration -->
+    <card>
+        <title>Cookie Consent Integration</title>
+        <title lang="de-DE">Cookie Consent Integration</title>
+
+        <input-field type="single-select">
+            <name>wscConsentIntegration</name>
+            <label>Consent Integration</label>
+            <label lang="de-DE">Consent-Integration</label>
+            <label lang="fr-FR">Intégration du consentement</label>
+            <helpText>Controls whether the e-commerce events are held back until consent is given. RECOMMENDED: "None" – when you use Google Consent Mode v2 (e.g. via the WSC Cookie Consent plugin), the events must be pushed immediately; what is actually sent to Google is decided by the consent default/update commands, not by this plugin. Only choose "WSC Cookie Consent" or "Custom" if you do NOT use Consent Mode and want to block the events in JavaScript until consent is given (risk: events from visitors who never interact with the banner are lost).</helpText>
+            <helpText lang="de-DE">Steuert, ob die E-Commerce-Events bis zur Einwilligung zurückgehalten werden. EMPFEHLUNG: "Keine" – wenn Sie Google Consent Mode v2 nutzen (z. B. über das WSC Cookie Consent Plugin), müssen die Events sofort gepusht werden; was tatsächlich an Google gesendet wird, entscheiden die Consent-Default/Update-Befehle, nicht dieses Plugin. "WSC Cookie Consent" oder "Eigener Cookie-Name" nur wählen, wenn Sie KEINEN Consent Mode nutzen und die Events im JavaScript bis zur Einwilligung blockieren wollen (Risiko: Events von Besuchern, die nie mit dem Banner interagieren, gehen verloren).</helpText>
+            <helpText lang="fr-FR">Détermine si les événements e-commerce sont retenus jusqu'au consentement. RECOMMANDÉ : « Aucune » – si vous utilisez Google Consent Mode v2 (par ex. via le plugin WSC Cookie Consent), les événements doivent être envoyés immédiatement ; ce qui est réellement transmis à Google est décidé par les commandes consent default/update, pas par ce plugin. Choisissez « WSC Cookie Consent » ou « Nom de cookie personnalisé » uniquement si vous n'utilisez PAS le Consent Mode et souhaitez bloquer les événements en JavaScript jusqu'au consentement (risque : perte des événements des visiteurs qui n'interagissent jamais avec la bannière).</helpText>
+            <defaultValue>none</defaultValue>
+            <options>
+                <option>
+                    <id>none</id>
+                    <name>None – events fire immediately (recommended for Consent Mode)</name>
+                    <name lang="de-DE">Keine – Events feuern sofort (empfohlen für Consent Mode)</name>
+                    <name lang="fr-FR">Aucune – les événements se déclenchent immédiatement (recommandé pour le Consent Mode)</name>
+                </option>
+                <option>
+                    <id>wsc-cookie-orestbida</id>
+                    <name>WSC Cookie Consent (Orest Bida) – hold events until consent</name>
+                    <name lang="de-DE">WSC Cookie Consent (Orest Bida) – Events bis zur Einwilligung zurückhalten</name>
+                    <name lang="fr-FR">WSC Cookie Consent (Orest Bida) – retenir les événements jusqu'au consentement</name>
+                </option>
+                <option>
+                    <id>custom</id>
+                    <name>Custom cookie name – hold events until consent</name>
+                    <name lang="de-DE">Eigener Cookie-Name – Events bis zur Einwilligung zurückhalten</name>
+                    <name lang="fr-FR">Nom de cookie personnalisé – retenir les événements jusqu'au consentement</name>
+                </option>
+            </options>
+        </input-field>
+
+        <input-field type="text">
+            <name>wscConsentCookieName</name>
+            <label>Custom Consent Cookie Name</label>
+            <label lang="de-DE">Eigener Consent-Cookie-Name</label>
+            <helpText>Name of the cookie that contains consent information (only for custom integration)</helpText>
+            <helpText lang="de-DE">Name des Cookies der Consent-Informationen enthält (nur für eigene Integration)</helpText>
+            <placeholder>cookie_consent</placeholder>
+        </input-field>
+
+        <input-field type="int">
+            <name>wscConsentWaitTime</name>
+            <label>Consent Wait Time (ms)</label>
+            <label lang="de-DE">Consent Wartezeit (ms)</label>
+            <helpText>Time to wait for consent before loading scripts (in milliseconds)</helpText>
+            <helpText lang="de-DE">Wartezeit auf Consent vor dem Laden der Scripts (in Millisekunden)</helpText>
+            <defaultValue>500</defaultValue>
+        </input-field>
+    </card>
+
+    <card>
+        <title>Dispatcher Integrations</title>
+        <title lang="de-DE">Dispatcher Integrationen</title>
+
+        <input-field type="bool">
+            <name>enableMatomo</name>
+            <label>Enable Matomo Dispatcher</label>
+            <label lang="de-DE">Matomo Dispatcher aktivieren</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+
+        <input-field type="text">
+            <name>matomoTagManagerId</name>
+            <label>Matomo Tag Manager ID</label>
+            <label lang="de-DE">Matomo Tag Manager ID</label>
+            <placeholder>container_abc123</placeholder>
+        </input-field>
+
+        <input-field type="url">
+            <name>matomoTagManagerUrl</name>
+            <label>Matomo Tag Manager URL</label>
+            <label lang="de-DE">Matomo Tag Manager URL</label>
+            <placeholder>https://matomo.example.com/</placeholder>
+        </input-field>
+
+        <input-field type="bool">
+            <name>enableOpenpanel</name>
+            <label>Enable OpenPanel Dispatcher</label>
+            <label lang="de-DE">OpenPanel Dispatcher aktivieren</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+
+        <input-field type="text">
+            <name>openpanelClientId</name>
+            <label>OpenPanel Client ID</label>
+            <label lang="de-DE">OpenPanel Client ID</label>
+            <placeholder>op_xxxxxxxx</placeholder>
+        </input-field>
+
+        <input-field type="url">
+            <name>openpanelScriptUrl</name>
+            <label>OpenPanel Script URL</label>
+            <label lang="de-DE">OpenPanel Script URL</label>
+            <placeholder>https://openpanel.dev/op1.js</placeholder>
+        </input-field>
+
+        <input-field type="bool">
+            <name>enableOpenreplay</name>
+            <label>Enable OpenReplay Dispatcher</label>
+            <label lang="de-DE">OpenReplay Dispatcher aktivieren</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+
+        <input-field type="text">
+            <name>openreplayProjectKey</name>
+            <label>OpenReplay Project Key</label>
+            <label lang="de-DE">OpenReplay Project Key</label>
+            <placeholder>YOUR_PROJECT_KEY</placeholder>
+        </input-field>
+
+        <input-field type="url">
+            <name>openreplayScriptUrl</name>
+            <label>OpenReplay Script URL</label>
+            <label lang="de-DE">OpenReplay Script URL</label>
+            <placeholder>https://static.openreplay.com/latest/openreplay-assist.js</placeholder>
+        </input-field>
+    </card>
+
+</config>

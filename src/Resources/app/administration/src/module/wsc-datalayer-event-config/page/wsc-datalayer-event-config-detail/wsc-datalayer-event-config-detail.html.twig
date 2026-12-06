@@ -1,0 +1,136 @@
+{% block wsc_datalayer_event_config_detail %}
+<sw-page class="wsc-datalayer-event-config-detail">
+
+    {% block wsc_datalayer_event_config_detail_smart_bar_header %}
+    <template #smart-bar-header>
+        <h2>
+            {{ placeholder(config, 'eventName', $tc('wsc-datalayer-event-config.detail.textHeadline')) }}
+        </h2>
+    </template>
+    {% endblock %}
+
+    {% block wsc_datalayer_event_config_detail_smart_bar_actions %}
+    <template #smart-bar-actions>
+        <mt-button
+            :routerLink="{ name: 'wsc.datalayer.event.config.list' }">
+            {{ $tc('wsc-datalayer-event-config.detail.buttonCancel') }}
+        </mt-button>
+
+        <sw-button-process
+            v-if="acl.can('wsc_datalayer_event_config.editor')"
+            class="wsc-datalayer-event-config-detail__save-action"
+            :isLoading="isLoading"
+            :processSuccess="isSaveSuccessful"
+            :disabled="isLoading"
+            variant="primary"
+            @process-finish="saveFinish"
+            @click="onSave">
+            {{ $tc('wsc-datalayer-event-config.detail.buttonSave') }}
+        </sw-button-process>
+    </template>
+    {% endblock %}
+
+    {% block wsc_datalayer_event_config_detail_content %}
+    <template #content>
+        <sw-card-view>
+
+            {% block wsc_datalayer_event_config_detail_content_card_basic %}
+            <mt-card
+                :title="$tc('wsc-datalayer-event-config.detail.cardTitleBasic')"
+                :isLoading="isLoading">
+                <template v-if="config">
+                    <sw-container columns="1fr 1fr" gap="16px">
+                        <mt-text-field
+                            v-model="config.eventName"
+                            :label="$tc('wsc-datalayer-event-config.detail.labelEventName')"
+                            :help-text="$tc('wsc-datalayer-event-config.detail.helpTextEventName')"
+                            disabled>
+                        </mt-text-field>
+
+                        <mt-text-field
+                            v-model="config.customEventName"
+                            :label="$tc('wsc-datalayer-event-config.detail.labelCustomEventName')"
+                            :placeholder="config.eventName"
+                            :help-text="$tc('wsc-datalayer-event-config.detail.helpTextCustomEventName')">
+                        </mt-text-field>
+                    </sw-container>
+
+                    <mt-textarea
+                        v-model="config.description"
+                        :label="$tc('wsc-datalayer-event-config.detail.labelDescription')">
+                    </mt-textarea>
+
+                    <sw-container columns="1fr 1fr" gap="16px">
+                        <mt-text-field
+                            v-model="config.triggerType"
+                            :label="$tc('wsc-datalayer-event-config.detail.labelTriggerType')"
+                            :help-text="$tc('wsc-datalayer-event-config.detail.helpTextTriggerType')"
+                            disabled>
+                        </mt-text-field>
+
+                        <mt-text-field
+                            v-model="config.triggerRoute"
+                            :label="$tc('wsc-datalayer-event-config.detail.labelTriggerRoute')"
+                            :placeholder="$tc('wsc-datalayer-event-config.detail.placeholderTriggerRoute')"
+                            :help-text="$tc('wsc-datalayer-event-config.detail.helpTextTriggerRoute')">
+                        </mt-text-field>
+                    </sw-container>
+
+                    <mt-switch
+                        v-model="config.active"
+                        :label="$tc('wsc-datalayer-event-config.detail.labelActive')"
+                        :help-text="$tc('wsc-datalayer-event-config.detail.helpTextActive')">
+                    </mt-switch>
+                </template>
+            </mt-card>
+            {% endblock %}
+
+            {% block wsc_datalayer_event_config_detail_content_card_fields %}
+            <mt-card
+                class="wsc-datalayer-event-config-detail__fields-card"
+                :title="$tc('wsc-datalayer-event-config.detail.cardTitleDataLayerFields')"
+                :isLoading="isLoading">
+                <template v-if="config">
+                    <sw-alert variant="info" class="wsc-datalayer-event-config-detail__info">
+                        {{ $tc('wsc-datalayer-event-config.detail.infoDataLayerFields') }}
+                    </sw-alert>
+
+                    <div class="wsc-datalayer-event-config-detail__field-container">
+                        <div class="wsc-datalayer-event-config-detail__field-tree">
+                            <wsc-datalayer-field-tree
+                                ref="fieldTree"
+                                :event-config-id="configId"
+                                @wsc-field-change="onFieldChange"
+                                @wsc-field-id-change="onFieldIdChange">
+                            </wsc-datalayer-field-tree>
+                        </div>
+
+                        <div class="wsc-datalayer-event-config-detail__field-detail">
+                            <wsc-datalayer-field-detail
+                                v-if="selectedFieldId"
+                                :key="selectedFieldId"
+                                :field-id="selectedFieldId"
+                                :initial-field="selectedField"
+                                :event-name="eventName"
+                                @field-saved="onFieldSaved"
+                                @show-notification="onShowNotification">
+                            </wsc-datalayer-field-detail>
+                            <mt-card v-else>
+                                <sw-empty-state
+                                    :title="$tc('wsc-datalayer-event-config.fieldDetail.emptyStateTitle')"
+                                    :subline="$tc('wsc-datalayer-event-config.fieldDetail.emptyStateSubline')"
+                                    icon="regular-file">
+                                </sw-empty-state>
+                            </mt-card>
+                        </div>
+                    </div>
+                </template>
+            </mt-card>
+            {% endblock %}
+
+        </sw-card-view>
+    </template>
+    {% endblock %}
+
+</sw-page>
+{% endblock %}

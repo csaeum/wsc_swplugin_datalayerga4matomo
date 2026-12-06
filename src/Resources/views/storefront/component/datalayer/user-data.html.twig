@@ -1,0 +1,18 @@
+{# user_data Event – DSGVO-konforme Nutzer-Daten (SHA-256 gehasht via Event Builder) #}
+{% set userDataExtension = page.extensions.wscDataLayerUser|default(null) %}
+{% set debugEnabled = config('WSCPluginSWDatalayerGA4Matomo.config.wscDataLayerDebug') %}
+
+{% if userDataExtension and userDataExtension.dataLayer %}
+    <script>
+    (function() {
+        'use strict';
+        var eventData = {{ userDataExtension.dataLayer.dataLayerEvent|json_encode(constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_HEX_TAG') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT') b-or constant('JSON_HEX_AMP'))|raw }};
+        {% if debugEnabled %}
+        console.log('[WSC DataLayer] user_data Event (gehasht):', eventData);
+        {% endif %}
+        if (typeof window.wscQueueOrPushEvent === 'function') {
+            window.wscQueueOrPushEvent(eventData);
+        }
+    })();
+    </script>
+{% endif %}

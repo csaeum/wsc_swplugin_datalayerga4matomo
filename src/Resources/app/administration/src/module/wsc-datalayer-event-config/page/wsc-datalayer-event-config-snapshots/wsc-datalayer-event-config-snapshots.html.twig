@@ -1,0 +1,97 @@
+{% block wsc_datalayer_event_config_snapshots %}
+<sw-page class="wsc-datalayer-event-config-snapshots">
+    <template #smart-bar-header>
+        <h2>{{ $tc('wsc-datalayer-event-config.snapshots.title') }}</h2>
+    </template>
+
+    <template #smart-bar-actions>
+        <mt-text-field
+            v-model="eventFilter"
+            :label="$tc('wsc-datalayer-event-config.snapshots.eventFilter')"
+            :placeholder="$tc('wsc-datalayer-event-config.snapshots.eventFilterPlaceholder')"
+        />
+        <mt-number-field
+            v-model="limit"
+            :label="$tc('wsc-datalayer-event-config.snapshots.limit')"
+            :min="1"
+            :max="500"
+        />
+        <mt-button variant="primary" @click="loadSnapshots">
+            {{ $tc('wsc-datalayer-event-config.snapshots.reload') }}
+        </mt-button>
+        <mt-button variant="critical" ghost @click="clearLog">
+            {{ $tc('wsc-datalayer-event-config.snapshots.clearLog') }}
+        </mt-button>
+    </template>
+
+    <template #content>
+        <sw-card-view>
+            <sw-card :title="$tc('wsc-datalayer-event-config.snapshots.cardTitle')" :isLoading="isLoading">
+                <p>{{ $tc('wsc-datalayer-event-config.snapshots.hint') }}</p>
+
+                <div style="margin-bottom: 16px; display: flex; gap: 8px; flex-wrap: wrap;">
+                    <mt-button
+                        v-for="(filter, index) in quickFilters"
+                        :key="index"
+                        variant="secondary"
+                        size="small"
+                        @click="applyQuickFilter(filter)">
+                        {{ filter.label }}
+                    </mt-button>
+                </div>
+
+                <div style="margin-bottom: 16px; display: flex; gap: 16px; flex-wrap: wrap;">
+                    <mt-switch
+                        v-model="uniquePathsOnly"
+                        :label="$tc('wsc-datalayer-event-config.snapshots.uniquePathsOnly')"
+                    />
+                    <mt-switch
+                        v-if="uniquePathsOnly"
+                        v-model="showSampleValues"
+                        :label="$tc('wsc-datalayer-event-config.snapshots.showSampleValues')"
+                    />
+                </div>
+
+                <div v-if="prettySnapshots.length === 0">
+                    {{ $tc('wsc-datalayer-event-config.snapshots.empty') }}
+                </div>
+
+                <div v-else-if="!uniquePathsOnly">
+                    <div v-for="(snapshot, index) in snapshots" :key="index" style="margin-bottom: 16px;">
+                        <div style="display:flex; gap:8px; margin-bottom:8px; align-items:center;">
+                            <strong>{{ snapshot.event }}</strong>
+                            <small>({{ snapshot.stage || 'default' }})</small>
+                            <mt-button size="x-small" variant="secondary" @click="copySnapshot(snapshot)">
+                                {{ $tc('wsc-datalayer-event-config.snapshots.copyJson') }}
+                            </mt-button>
+                            <mt-button size="x-small" variant="secondary" @click="copyPaths(snapshot)">
+                                {{ $tc('wsc-datalayer-event-config.snapshots.copyPaths') }}
+                            </mt-button>
+                        </div>
+                        <pre style="white-space: pre-wrap; background: #f8f8f8; padding: 12px; border-radius: 6px;">{{ prettySnapshots[index] }}</pre>
+                    </div>
+                </div>
+
+                <div v-else>
+                    <p style="margin-bottom: 8px;">
+                        {{ $tc('wsc-datalayer-event-config.snapshots.uniqueHint') }}
+                    </p>
+                    <div style="margin-bottom: 8px;">
+                        <strong>{{ uniquePathRows.length }}</strong>
+                        {{ $tc('wsc-datalayer-event-config.snapshots.uniquePathCount') }}
+                    </div>
+
+                    <div v-for="(row, rowIndex) in uniquePathRows" :key="rowIndex" style="margin-bottom: 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                        <code>{{ row.path }}</code>
+                        <mt-button size="x-small" variant="secondary" @click="copyText(row.path, 'wsc-datalayer-event-config.snapshots.copyPathSuccess')">
+                            {{ $tc('wsc-datalayer-event-config.snapshots.copyPath') }}
+                        </mt-button>
+                        <small>({{ row.event }} / {{ row.stage }})</small>
+                        <span v-if="showSampleValues" style="margin-left: 8px;">=> {{ row.sampleValue !== null ? row.sampleValue : '-' }}</span>
+                    </div>
+                </div>
+            </sw-card>
+        </sw-card-view>
+    </template>
+</sw-page>
+{% endblock %}

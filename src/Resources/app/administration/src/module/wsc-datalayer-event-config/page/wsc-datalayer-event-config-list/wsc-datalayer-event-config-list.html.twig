@@ -1,0 +1,192 @@
+{% block wsc_datalayer_event_config_list %}
+<sw-page class="wsc-datalayer-event-config-list">
+    {% block wsc_datalayer_event_config_list_smart_bar_header %}
+    <template #smart-bar-header>
+        {% block wsc_datalayer_event_config_list_smart_bar_header_title %}
+        <h2>
+            {{ $tc('wsc-datalayer-event-config.list.title') }}
+            <span v-if="!isLoading" class="sw-page__smart-bar-amount">
+                ({{ total }})
+            </span>
+        </h2>
+        {% endblock %}
+    </template>
+    {% endblock %}
+
+    {% block wsc_datalayer_event_config_list_smart_bar_actions %}
+    <template #smart-bar-actions>
+        <mt-button
+            variant="secondary"
+            size="small"
+            @click="onOpenSnapshots">
+            {{ $tc('wsc-datalayer-event-config.list.buttonSnapshots') }}
+        </mt-button>
+
+        <mt-button
+            v-if="acl.can('wsc_datalayer_event_config.editor')"
+            variant="primary"
+            size="small"
+            @click="onOpenCreateModal">
+            {{ $tc('wsc-datalayer-event-config.list.buttonCreate') }}
+        </mt-button>
+
+        {% block wsc_datalayer_event_config_list_filter %}
+        <mt-select
+            :modelValue="filterType"
+            :options="eventTypeOptions"
+            size="small"
+            class="wsc-datalayer-event-config-list__filter"
+            @update:modelValue="onFilterChange">
+        </mt-select>
+        {% endblock %}
+    </template>
+    {% endblock %}
+
+    {% block wsc_datalayer_event_config_list_language_switch %}
+    <template #language-switch>
+        <sw-language-switch @on-change="onChangeLanguage"></sw-language-switch>
+    </template>
+    {% endblock %}
+
+    {% block wsc_datalayer_event_config_list_content %}
+    <template #content>
+        <sw-modal
+            v-if="showCreateModal"
+            :title="$tc('wsc-datalayer-event-config.list.createModalTitle')"
+            @modal-close="onCloseCreateModal">
+            <mt-text-field
+                v-model="newEvent.eventName"
+                required
+                :label="$tc('wsc-datalayer-event-config.detail.labelEventName')"
+                :placeholder="$tc('wsc-datalayer-event-config.list.placeholderCreateEventName')">
+            </mt-text-field>
+
+            <mt-select
+                v-model="newEvent.eventType"
+                :label="$tc('wsc-datalayer-event-config.list.labelCreateEventType')"
+                :options="createEventTypeOptions">
+            </mt-select>
+
+            <mt-text-field
+                v-model="newEvent.triggerRoute"
+                :label="$tc('wsc-datalayer-event-config.detail.labelTriggerRoute')"
+                :help-text="$tc('wsc-datalayer-event-config.detail.helpTextTriggerRoute')">
+            </mt-text-field>
+
+            <mt-textarea
+                v-model="newEvent.description"
+                :label="$tc('wsc-datalayer-event-config.detail.labelDescription')">
+            </mt-textarea>
+
+            <template #modal-footer>
+                <mt-button
+                    :disabled="isCreating"
+                    @click="onCloseCreateModal">
+                    {{ $tc('wsc-datalayer-event-config.detail.buttonCancel') }}
+                </mt-button>
+
+                <mt-button
+                    variant="primary"
+                    :is-loading="isCreating"
+                    @click="onCreateEvent">
+                    {{ $tc('wsc-datalayer-event-config.list.buttonCreate') }}
+                </mt-button>
+            </template>
+        </sw-modal>
+
+        <sw-modal
+            v-if="showDeleteModal"
+            variant="small"
+            :title="$tc('wsc-datalayer-event-config.list.deleteModalTitle')"
+            @modal-close="onCloseDeleteModal">
+            <p>
+                {{ $tc('wsc-datalayer-event-config.list.deleteModalText', 0, { eventName: eventToDelete?.eventName }) }}
+            </p>
+
+            <template #modal-footer>
+                <mt-button
+                    :disabled="isDeleting"
+                    @click="onCloseDeleteModal">
+                    {{ $tc('wsc-datalayer-event-config.detail.buttonCancel') }}
+                </mt-button>
+
+                <mt-button
+                    variant="critical"
+                    :is-loading="isDeleting"
+                    @click="onDeleteEvent">
+                    {{ $tc('wsc-datalayer-event-config.list.buttonDelete') }}
+                </mt-button>
+            </template>
+        </sw-modal>
+
+        {% block wsc_datalayer_event_config_list_content_entity_listing %}
+        <sw-entity-listing
+            v-if="configs"
+            ref="configListing"
+            :items="configs"
+            :columns="columns"
+            :repository="configRepository"
+            :isLoading="isLoading"
+            :allowEdit="acl.can('wsc_datalayer_event_config.editor')"
+            :allowDelete="false"
+            :allowInlineEdit="acl.can('wsc_datalayer_event_config.editor')"
+            detailRoute="wsc.datalayer.event.config.detail"
+            @update-records="updateTotal">
+
+            {% block wsc_datalayer_event_config_list_actions %}
+            <template #actions="{ item }">
+                <sw-context-menu-item
+                    v-if="canDeleteEvent(item)"
+                    variant="danger"
+                    :disabled="!acl.can('wsc_datalayer_event_config.deleter') || undefined"
+                    @click="onOpenDeleteModal(item)">
+                    {{ $tc('wsc-datalayer-event-config.list.buttonDelete') }}
+                </sw-context-menu-item>
+            </template>
+            {% endblock %}
+
+            {% block wsc_datalayer_event_config_list_column_active %}
+            <template #column-active="{ item }">
+                <mt-icon
+                    v-if="item.active"
+                    name="regular-checkmark-xs"
+                    size="16px"
+                    class="is--active">
+                </mt-icon>
+                <mt-icon
+                    v-else
+                    name="regular-times-s"
+                    class="is--inactive">
+                </mt-icon>
+            </template>
+            {% endblock %}
+
+            {% block wsc_datalayer_event_config_list_column_event_name %}
+            <template #column-eventName="{ item }">
+                {{ item.eventName }}
+            </template>
+            {% endblock %}
+
+            {% block wsc_datalayer_event_config_list_column_custom_event_name %}
+            <template #column-customEventName="{ item }">
+                <span v-if="item.customEventName" class="wsc-custom-name">
+                    → {{ item.customEventName }}
+                </span>
+                <span v-else class="wsc-no-custom">-</span>
+            </template>
+            {% endblock %}
+
+            {% block wsc_datalayer_event_config_list_column_event_type %}
+            <template #column-eventType="{ item }">
+                <sw-label size="small" appearance="pill" :variant="getEventTypeVariant(item.eventType)">
+                    {{ item.eventType }}
+                </sw-label>
+            </template>
+            {% endblock %}
+
+        </sw-entity-listing>
+        {% endblock %}
+    </template>
+    {% endblock %}
+</sw-page>
+{% endblock %}

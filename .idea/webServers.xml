@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="WebServers">
+    <option name="servers">
+      <webServer id="282b1e6f-4454-49b0-b650-c329142e251d" name="Lokal" url="http://localhost">
+        <fileTransfer mountedRoot="$PROJECT_DIR$/../../.." accessType="MOUNT" port="0" />
+      </webServer>
+      <webServer id="96bd68a2-5b83-4c54-a507-5fcf9df857d8" name="Server-Erde PL-Live">
+        <fileTransfer accessType="SFTP" host="server-erde.web-seo-consulting.eu" port="22" sshConfigId="09adbb0f-c207-48b5-8dba-107d7b5c7571" sshConfig="Mein - Erde Hetzner" keyPair="true">
+          <advancedOptions>
+            <advancedOptions dataProtectionLevel="Private" passiveMode="true" shareSSLContext="true" />
+          </advancedOptions>
+        </fileTransfer>
+      </webServer>
+    </option>
+  </component>
+</project>

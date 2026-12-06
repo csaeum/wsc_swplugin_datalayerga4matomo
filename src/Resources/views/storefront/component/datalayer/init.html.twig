@@ -1,0 +1,167 @@
+{# DataLayer-Hilfsfunktion, Event-Queue und Consent-Erkennung #}
+{% set debugEnabled = config('WSCPluginSWDatalayerGA4Matomo.config.wscDataLayerDebug') %}
+{% set googleDataLayerEnabled = config('WSCPluginSWDatalayerGA4Matomo.config.wscDataLayerGoogle') %}
+{# Der DataLayer ist der gemeinsame Bus – Events werden gepusht, sobald IRGENDEIN Tool aktiv ist. #}
+{% set dataLayerActive = googleDataLayerEnabled
+    or config('WSCPluginSWDatalayerGA4Matomo.config.enableMatomo')
+    or config('WSCPluginSWDatalayerGA4Matomo.config.enableOpenpanel')
+    or config('WSCPluginSWDatalayerGA4Matomo.config.enableOpenreplay') %}
+{% set consentIntegration = config('WSCPluginSWDatalayerGA4Matomo.config.wscConsentIntegration')|default('none') %}
+{% set consentWaitTime = config('WSCPluginSWDatalayerGA4Matomo.config.wscConsentWaitTime')|default(500) %}
+{% set enableMatomo = config('WSCPluginSWDatalayerGA4Matomo.config.enableMatomo') %}
+
+{# Muss vor jedem Event-Push laden (siehe unten wscPushDataLayer): der Dispatcher biegt
+   window.dataLayer.push um, um Events nach window._mtm weiterzuleiten. Lädt er später
+   (z.B. aus layout_head_javascript_tracking, das im gerenderten HTML nach diesem Block
+   liegt), sind bereits gepushte Events (z.B. view_item) unwiderruflich verloren, da der
+   Dispatcher nur zukünftige Pushes abfängt, nicht rückwirkend das Array verarbeitet. #}
+{% if enableMatomo == true or enableMatomo == 'true' %}
+    <script src="{{ asset('bundles/wscpluginswdatalayerga4matomo/storefront/matomo-dispatcher.js') }}"></script>
+{% endif %}
+
+<script>
+(function() {
+    'use strict';
+
+    {% if debugEnabled %}
+    window.wscDataLayerDebug = true;
+    console.log('[WSC DataLayer] Initialized', {
+        googleDataLayer: {{ googleDataLayerEnabled ? 'true' : 'false' }},
+        consentIntegration: '{{ consentIntegration|e('js') }}',
+        consentWaitTime: {{ consentWaitTime }}
+    });
+    {% endif %}
+
+    // Events ausschliesslich in GA4 dataLayer pushen.
+    // Externe Dispatcher uebersetzen spaeter in Tool-spezifische Formate.
+    window.wscPushDataLayer = function(event) {
+        // Always strip nullish values so the debug payload (and the captured
+        // snapshots) match exactly what is pushed in production.
+        event = window.wscRemoveNullishValues(event);
+
+        {% if dataLayerActive %}
+        if (window.dataLayer) {
+            if (event && typeof event === 'object') {
+                Object.defineProperty(event, '__wscDataLayerManaged', {
+                    value: true,
+                    enumerable: false,
+                    configurable: true
+                });
+            }
+            // Nur vor einem NEUEN Ecommerce-Event zuruecksetzen (Google-Empfehlung),
+            // nicht vor jedem Event: sonst ueberschreibt z.B. das direkt nachfolgende
+            // user_data-Event auf der Finish-Seite das gerade gesetzte ecommerce-Objekt
+            // wieder mit null, bevor Matomos (global gemergte) DataLayer-Variable es liest.
+            if (event && typeof event === 'object' && event.ecommerce !== undefined) {
+                window.dataLayer.push({ ecommerce: null });
+            }
+            window.dataLayer.push(event);
+            {% if debugEnabled %}
+            console.log('[WSC DataLayer] Google push:', event);
+            {% endif %}
+        }
+        {% endif %}
+
+        if (window.wscDataLayerDebug && event && typeof event === 'object' && event.event) {
+            window.wscDebugSnapshotClientEvent(event);
+        }
+    };
+
+    window.wscDebugSnapshotClientEvent = function(eventData) {
+        var payload = {
+            event: eventData.event,
+            eventData: eventData
+        };
+
+        var body = JSON.stringify(payload);
+
+        if (navigator.sendBeacon) {
+            navigator.sendBeacon('/wsc-datalayer/snapshots/ingest', new Blob([body], { type: 'application/json' }));
+            return;
+        }
+
+        if (window.fetch) {
+            fetch('/wsc-datalayer/snapshots/ingest', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: body,
+                credentials: 'same-origin'
+            });
+        }
+    };
+
+    window.wscRemoveNullishValues = function(value) {
+        if (Array.isArray(value)) {
+            return value
+                .filter(function(item) { return item !== null && typeof item !== 'undefined'; })
+                .map(window.wscRemoveNullishValues);
+        }
+
+        if (value && typeof value === 'object') {
+            Object.keys(value).forEach(function(key) {
+                if (value[key] === null || typeof value[key] === 'undefined') {
+                    delete value[key];
+                    return;
+                }
+
+                value[key] = window.wscRemoveNullishValues(value[key]);
+            });
+        }
+
+        return value;
+    };
+
+    // Event-Queue: puffert Seitenlade-Events bis Consent vorliegt.
+    // Bei Integration = 'none' sofort bereit; sonst warten auf Consent-Signal per JS.
+    window.wscEventQueue = [];
+    window.wscConsentReady = {{ consentIntegration == 'none' ? 'true' : 'false' }};
+
+    window.wscQueueOrPushEvent = function(event) {
+        if (window.wscConsentReady) {
+            window.wscPushDataLayer(event);
+        } else {
+            window.wscEventQueue.push(event);
+            {% if debugEnabled %}
+            console.log('[WSC DataLayer] Event in Queue gepuffert (warte auf Consent):', event);
+            {% endif %}
+        }
+    };
+
+    window.wscFlushEventQueue = function() {
+        if (window.wscConsentReady) return;
+        window.wscConsentReady = true;
+        var queue = window.wscEventQueue.splice(0);
+        {% if debugEnabled %}
+        console.log('[WSC DataLayer] Consent erhalten – ' + queue.length + ' Events werden jetzt gepusht');
+        {% endif %}
+        queue.forEach(function(event) {
+            window.wscPushDataLayer(event);
+        });
+    };
+
+    {% if consentIntegration == 'wsc-cookie-orestbida' %}
+    // WSC Cookie Consent Plugin dispatcht 'cookieConsentUpdate' auf window – sowohl bei
+    // Erstbesuchern (nach Zustimmung) als auch bei Bestandsbesuchern (Cookie-Wiederherstellung).
+    // Das Plugin ruft intern zuerst gtag('consent','update') + dataLayer-Push auf,
+    // dann wird das DOM-Event dispatcht → korrekte Reihenfolge: consent_update → unsere Events.
+    window.addEventListener('cookieConsentUpdate', function() {
+        {% if debugEnabled %}
+        console.log('[WSC DataLayer] cookieConsentUpdate empfangen – Queue wird geleert');
+        {% endif %}
+        window.wscFlushEventQueue();
+    }, { once: true });
+
+    {% elseif consentIntegration == 'custom' %}
+    // Custom-Integration: Fallback-Timer nach konfigurierbarer Wartezeit
+    var _flush = function() {
+        setTimeout(window.wscFlushEventQueue, {{ consentWaitTime }});
+    };
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', _flush);
+    } else {
+        _flush();
+    }
+    {% endif %}
+
+})();
+</script>

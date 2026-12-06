@@ -1,0 +1,61 @@
+{% sw_extends '@Storefront/storefront/layout/meta.html.twig' %}
+
+{% block layout_head_meta_tags %}
+    {{ parent() }}
+{% endblock %}
+
+{% block layout_head_javascript_tracking %}
+    {% set googleDataLayerEnabled = config('WSCPluginSWDatalayerGA4Matomo.config.wscDataLayerGoogle') %}
+    {% set enableMatomo = config('WSCPluginSWDatalayerGA4Matomo.config.enableMatomo') %}
+    {% set enableOpenpanel = config('WSCPluginSWDatalayerGA4Matomo.config.enableOpenpanel') %}
+    {% set enableOpenreplay = config('WSCPluginSWDatalayerGA4Matomo.config.enableOpenreplay') %}
+    {# Die DataLayer-Pipeline läuft, sobald IRGENDEIN Tool aktiv ist – nicht nur Google. #}
+    {% set dataLayerActive = googleDataLayerEnabled or enableMatomo or enableOpenpanel or enableOpenreplay %}
+    {% if dataLayerActive %}
+        {# window.dataLayer ist der gemeinsame Bus für alle Tools – immer initialisieren. #}
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        {% if googleDataLayerEnabled %}
+        {# gtagActive + Route-Variablen aktivieren Shopwares natives Google-Analytics-Plugin – nur für Google. #}
+        window.gtagActive = true;
+        window.controllerName = '{{ app.request.attributes.get('_route')|default('')|e('js') }}';
+        window.actionName = 'index';
+        window.activeRoute = '{{ app.request.attributes.get('_route')|default('')|e('js') }}';
+        window.trackOrders = true;
+        window.trackOffcanvasCart = true;
+        {% endif %}
+        </script>
+
+        <script>
+        window.wscDispatcherConfig = {
+            matomoTagManagerId: '{{ config('WSCPluginSWDatalayerGA4Matomo.config.matomoTagManagerId')|default('')|e('js') }}',
+            matomoTagManagerUrl: '{{ config('WSCPluginSWDatalayerGA4Matomo.config.matomoTagManagerUrl')|default('')|e('js') }}',
+            openpanelClientId: '{{ config('WSCPluginSWDatalayerGA4Matomo.config.openpanelClientId')|default('')|e('js') }}',
+            openpanelScriptUrl: '{{ config('WSCPluginSWDatalayerGA4Matomo.config.openpanelScriptUrl')|default('')|e('js') }}',
+            openreplayProjectKey: '{{ config('WSCPluginSWDatalayerGA4Matomo.config.openreplayProjectKey')|default('')|e('js') }}',
+            openreplayScriptUrl: '{{ config('WSCPluginSWDatalayerGA4Matomo.config.openreplayScriptUrl')|default('')|e('js') }}'
+        };
+        </script>
+
+        {# Google Tag Manager – nur wenn Google aktiv ist #}
+        {% if googleDataLayerEnabled and config('WSCPluginSWDatalayerGA4Matomo.config.wscGoogleGTMEnabled') %}
+            {% sw_include '@WSCPluginSWDatalayerGA4Matomo/storefront/component/datalayer/gtm.html.twig' %}
+        {% endif %}
+
+        {% sw_include '@WSCPluginSWDatalayerGA4Matomo/storefront/component/datalayer/matomo-mtm.html.twig' %}
+        {% sw_include '@WSCPluginSWDatalayerGA4Matomo/storefront/component/datalayer/openpanel-sdk.html.twig' %}
+        {% sw_include '@WSCPluginSWDatalayerGA4Matomo/storefront/component/datalayer/openreplay-sdk.html.twig' %}
+
+        {# Dispatcher: GA4 dataLayer -> Tool-spezifische Formate (jeweils eigener Switch) #}
+        {# Matomo-Dispatcher wird in init.html.twig geladen (muss vor jedem Event-Push laufen, siehe dort). #}
+
+        {% if enableOpenpanel == true or enableOpenpanel == 'true' %}
+            <script src="{{ asset('bundles/wscpluginswdatalayerga4matomo/storefront/openpanel-dispatcher.js') }}"></script>
+        {% endif %}
+
+        {% if enableOpenreplay == true or enableOpenreplay == 'true' %}
+            <script src="{{ asset('bundles/wscpluginswdatalayerga4matomo/storefront/openreplay-dispatcher.js') }}"></script>
+        {% endif %}
+    {% endif %}
+    {{ parent() }}
+{% endblock %}

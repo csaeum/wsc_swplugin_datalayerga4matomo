@@ -1,0 +1,32 @@
+<sw-tree
+    v-if="!isLoadingInitialData"
+    ref="swTree"
+    after-id-property="afterId"
+    child-count-property="childCount"
+    :searchable="false"
+    :disableContextMenu="false"
+    :onChangeRoute="onFieldSelect"
+    :items="getFields"
+    @get-tree-items="onGetTreeItems"
+    @delete-element="onDeleteField"
+    @drag-end="onUpdatePositions"
+    @editing-end="onEditEnd">
+    <template #headline>
+        <div class="sw-tree-actions__headline">
+            <span>{{ $t('wsc-datalayer-event-config.fieldTree.title') }}</span>
+        </div>
+    </template>
+    <template #items="{ treeItems, newElementId, disableContextMenu }">
+        <wsc-datalayer-tree-item
+            v-for="item in getVisibleTreeItems(treeItems)"
+            :key="item && (item.id || (item.data && item.data.id))"
+            :item="item"
+            :disableContextMenu="disableContextMenu"
+            :newElementId="newElementId"
+            @select-item-id="onFieldIdSelect"
+            @select-item="onFieldSelect">
+        </wsc-datalayer-tree-item>
+    </template>
+</sw-tree>
+
+<sw-loader v-else></sw-loader>

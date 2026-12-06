@@ -1,0 +1,108 @@
+{% block wsc_datalayer_field_detail %}
+<div class="wsc-datalayer-field-detail">
+    <mt-card v-if="field" :isLoading="isLoading">
+        <mt-text-field
+            v-model="field.name"
+            :label="$t('wsc-datalayer-event-config.fieldDetail.labelName')"
+            :placeholder="$t('wsc-datalayer-event-config.fieldDetail.placeholderName')">
+        </mt-text-field>
+
+        <mt-select
+            v-model="field.hashAlgorithm"
+            :label="$t('wsc-datalayer-event-config.fieldDetail.labelHashAlgorithm')"
+            :help-text="$t('wsc-datalayer-event-config.fieldDetail.helpTextHashAlgorithm')"
+            :options="hashAlgorithmOptions">
+        </mt-select>
+
+        <mt-text-field
+            v-model="field.value"
+            :label="$t('wsc-datalayer-event-config.fieldDetail.labelValue')"
+            :help-text="getValueHelpText">
+        </mt-text-field>
+
+        <div class="wsc-datalayer-field-detail__variables" v-if="eventName">
+            <div class="wsc-datalayer-field-detail__variables-head">
+                <strong>{{ $t('wsc-datalayer-event-config.fieldDetail.variablesTitle') }}</strong>
+                <span class="wsc-datalayer-field-detail__variables-hint">
+                    {{ $t('wsc-datalayer-event-config.fieldDetail.variablesHint') }}
+                </span>
+            </div>
+
+            <sw-loader v-if="catalogLoading" />
+
+            <div
+                v-for="group in groupedCatalog"
+                :key="group.group"
+                class="wsc-datalayer-field-detail__variables-group">
+                <div class="wsc-datalayer-field-detail__variables-group-title">{{ group.group }}</div>
+
+                <div
+                    v-for="entry in group.items"
+                    :key="entry.token"
+                    class="wsc-datalayer-field-detail__variables-row">
+                    <code class="wsc-datalayer-field-detail__variables-token">{{ entry.token }}</code>
+                    <span class="wsc-datalayer-field-detail__variables-label">{{ entry.label }}</span>
+                    <span
+                        class="wsc-datalayer-field-detail__variables-sample"
+                        :class="{ 'is-empty': entry.sample === null || typeof entry.sample === 'undefined' }">
+                        {{ formatSample(entry.sample) }}
+                    </span>
+                    <span class="wsc-datalayer-field-detail__variables-actions">
+                        <mt-button size="x-small" variant="secondary" @click="insertToken(entry.token)">
+                            {{ $t('wsc-datalayer-event-config.fieldDetail.variablesInsert') }}
+                        </mt-button>
+                        <mt-button size="x-small" variant="secondary" ghost @click="copyToken(entry.token)">
+                            {{ $t('wsc-datalayer-event-config.fieldDetail.variablesCopy') }}
+                        </mt-button>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <mt-textarea
+            v-model="field.description"
+            :label="$t('wsc-datalayer-event-config.fieldDetail.labelDescription')">
+        </mt-textarea>
+
+        <mt-switch
+            v-model="field.enabled"
+            :label="$t('wsc-datalayer-event-config.fieldDetail.labelEnabled')"
+            :help-text="$t('wsc-datalayer-event-config.fieldDetail.helpTextEnabled')">
+        </mt-switch>
+
+        <sw-container columns="1fr 1fr" gap="16px" v-if="!field.parentId">
+            <mt-switch
+                v-model="field.onEvent"
+                :label="$t('wsc-datalayer-event-config.fieldDetail.labelOnEvent')"
+                :help-text="$t('wsc-datalayer-event-config.fieldDetail.helpTextOnEvent')"
+                :disabled="field.isDefault">
+            </mt-switch>
+
+            <mt-text-field
+                v-if="field.onEvent"
+                v-model="field.eventName"
+                :label="$t('wsc-datalayer-event-config.fieldDetail.labelEventName')"
+                :placeholder="$t('wsc-datalayer-event-config.fieldDetail.placeholderEventName')"
+                :disabled="field.isDefault">
+            </mt-text-field>
+        </sw-container>
+
+        <sw-button-process
+            :isLoading="isLoading"
+            :processSuccess="processSuccess"
+            variant="primary"
+            @process-finish="saveFinish"
+            @click="onClickSave">
+            {{ $t('wsc-datalayer-event-config.fieldDetail.buttonSave') }}
+        </sw-button-process>
+    </mt-card>
+
+    <mt-card v-else>
+        <sw-empty-state
+            :title="$t('wsc-datalayer-event-config.fieldDetail.emptyStateTitle')"
+            :subline="$t('wsc-datalayer-event-config.fieldDetail.emptyStateSubline')"
+            icon="regular-file">
+        </sw-empty-state>
+    </mt-card>
+</div>
+{% endblock %}

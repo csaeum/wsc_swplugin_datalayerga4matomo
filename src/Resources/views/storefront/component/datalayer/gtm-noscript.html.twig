@@ -1,0 +1,16 @@
+{# Google Tag Manager - NoScript Fallback #}
+{% set gtmEnabled = config('WSCPluginSWDatalayerGA4Matomo.config.wscGoogleGTMEnabled') %}
+{% set gtmId = config('WSCPluginSWDatalayerGA4Matomo.config.wscGoogleGTMID') %}
+{% set serverSideEnabled = config('WSCPluginSWDatalayerGA4Matomo.config.wscGoogleServerSideEnabled') %}
+{% set serverSideUrl = config('WSCPluginSWDatalayerGA4Matomo.config.wscGoogleServerSideURL')|default('')|trim('/') %}
+
+{% if gtmEnabled and gtmId %}
+{% set gtmUrl = serverSideEnabled and serverSideUrl ? serverSideUrl : 'https://www.googletagmanager.com' %}
+<noscript>
+    <iframe src="{{ gtmUrl|e('html') }}/ns.html?id={{ gtmId|e('html') }}"
+            height="0"
+            width="0"
+            style="display:none;visibility:hidden"
+            title="Google Tag Manager"></iframe>
+</noscript>
+{% endif %}

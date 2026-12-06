@@ -1,0 +1,10 @@
+{% set enableOpenreplay = config('WSCPluginSWDatalayerGA4Matomo.config.enableOpenreplay') %}
+{% set openreplayScriptUrl = config('WSCPluginSWDatalayerGA4Matomo.config.openreplayScriptUrl')|default('')|trim %}
+{% set openreplayProjectKey = config('WSCPluginSWDatalayerGA4Matomo.config.openreplayProjectKey')|default('')|trim %}
+
+{% if (enableOpenreplay == true or enableOpenreplay == 'true') and openreplayScriptUrl and openreplayProjectKey %}
+<script>
+window.__wscOpenReplayProjectKey = '{{ openreplayProjectKey|e('js') }}';
+</script>
+<script async src="{{ openreplayScriptUrl|e('html_attr') }}"></script>
+{% endif %}

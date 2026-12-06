@@ -1,0 +1,22 @@
+<sw-tree-item
+    v-if="item"
+    v-bind="$attrs"
+    :item="item"
+    :should-show-active-state="false"
+    :active-tree-item-id="activeTreeItemId">
+    <template #content="{ item: treeItem, getName }">
+        <span class="wsc-datalayer-tree-item__label" @click.stop="onLabelClick(treeItem)">
+            <mt-icon
+                v-if="getItemData(treeItem).enabled === false"
+                name="regular-eye-slash"
+                size="12px"
+                class="wsc-datalayer-tree-item__disabled-icon">
+            </mt-icon>
+            <span
+                class="wsc-datalayer-tree-item__name"
+                :class="{ 'is-disabled': getItemData(treeItem).enabled === false, 'is-default': getItemData(treeItem).isDefault }">
+                {{ getItemName(treeItem, getName) }}
+            </span>
+        </span>
+    </template>
+</sw-tree-item>

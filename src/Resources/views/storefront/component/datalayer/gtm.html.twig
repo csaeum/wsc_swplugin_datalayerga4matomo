@@ -1,0 +1,25 @@
+{# Google Tag Manager - Head Script #}
+{% set gtmEnabled = config('WSCPluginSWDatalayerGA4Matomo.config.wscGoogleGTMEnabled') %}
+{% set gtmId = config('WSCPluginSWDatalayerGA4Matomo.config.wscGoogleGTMID') %}
+{% set serverSideEnabled = config('WSCPluginSWDatalayerGA4Matomo.config.wscGoogleServerSideEnabled') %}
+{% set serverSideUrl = config('WSCPluginSWDatalayerGA4Matomo.config.wscGoogleServerSideURL')|default('')|trim('/') %}
+{% set debugEnabled = config('WSCPluginSWDatalayerGA4Matomo.config.wscDataLayerDebug') %}
+
+{% if gtmEnabled and gtmId %}
+{% set gtmUrl = serverSideEnabled and serverSideUrl ? serverSideUrl : 'https://www.googletagmanager.com' %}
+<script>
+(function(w,d,s,l,i){
+    w[l]=w[l]||[];
+    w[l].push({'gtm.start': new Date().getTime(), event:'gtm.js'});
+    var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),
+        dl=l!='dataLayer'?'&l='+l:'';
+    j.async=true;
+    j.src='{{ gtmUrl|e('js') }}/gtm.js?id='+i+dl;
+    f.parentNode.insertBefore(j,f);
+    {% if debugEnabled %}
+    console.log('[WSC DataLayer] GTM loaded:', i, 'URL:', '{{ gtmUrl|e('js') }}');
+    {% endif %}
+})(window, document, 'script', 'dataLayer', '{{ gtmId|e('js') }}');
+</script>
+{% endif %}

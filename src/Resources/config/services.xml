@@ -1,0 +1,106 @@
+<?xml version="1.0" ?>
+
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+
+    <services>
+        <defaults autowire="true" autoconfigure="true" public="false"/>
+
+        <!-- Entity Definitions -->
+        <service id="WSC\WSCPluginSWDatalayerGA4Matomo\Core\Content\DataLayerEventConfig\DataLayerEventConfigDefinition">
+            <tag name="shopware.entity.definition" entity="wsc_datalayer_event_config"/>
+        </service>
+
+        <service id="WSC\WSCPluginSWDatalayerGA4Matomo\Core\Content\DataLayerEventField\DataLayerEventFieldDefinition">
+            <tag name="shopware.entity.definition" entity="wsc_datalayer_event_field"/>
+        </service>
+
+        <!-- Services -->
+        <service id="WSC\WSCPluginSWDatalayerGA4Matomo\Service\DataLayerBuilder">
+            <argument type="service" id="Psr\Log\LoggerInterface"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+        </service>
+
+        <service id="WSC\WSCPluginSWDatalayerGA4Matomo\Service\TagManagerService">
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+        </service>
+
+        <service id="WSC\WSCPluginSWDatalayerGA4Matomo\Service\FieldMappingService"/>
+
+        <service id="WSC\WSCPluginSWDatalayerGA4Matomo\Service\EventConfigService">
+            <argument type="service" id="wsc_datalayer_event_config.repository"/>
+            <argument type="service" id="wsc_datalayer_event_field.repository"/>
+            <argument type="service" id="WSC\WSCPluginSWDatalayerGA4Matomo\Service\FieldMappingService"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <argument type="service" id="Psr\Log\LoggerInterface"/>
+            <argument type="service" id="kernel"/>
+        </service>
+
+        <!-- Event Subscribers -->
+        <service id="WSC\WSCPluginSWDatalayerGA4Matomo\Subscriber\DataLayerSubscriber">
+            <argument type="service" id="WSC\WSCPluginSWDatalayerGA4Matomo\Service\DataLayerBuilder"/>
+            <argument type="service" id="WSC\WSCPluginSWDatalayerGA4Matomo\Service\EventConfigService"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <argument type="service" id="Psr\Log\LoggerInterface"/>
+            <argument type="service" id="Shopware\Core\Content\Category\Service\CategoryBreadcrumbBuilder"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <service id="WSC\WSCPluginSWDatalayerGA4Matomo\Subscriber\UserSubscriber">
+            <argument type="service" id="WSC\WSCPluginSWDatalayerGA4Matomo\Service\DataLayerBuilder"/>
+            <argument type="service" id="WSC\WSCPluginSWDatalayerGA4Matomo\Service\EventConfigService"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <argument type="service" id="request_stack"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <!-- Twig Extensions -->
+        <service id="WSC\WSCPluginSWDatalayerGA4Matomo\Twig\DataLayerExtension">
+            <tag name="twig.extension"/>
+        </service>
+
+        <service id="WSC\WSCPluginSWDatalayerGA4Matomo\Twig\HashExtension">
+            <tag name="twig.extension"/>
+        </service>
+
+        <service id="WSC\WSCPluginSWDatalayerGA4Matomo\Service\VariableCatalogService"/>
+
+        <!-- Matomo Bot Tracker (serverseitiges KI-Chatbot-Tracking) -->
+        <!-- Eigener Log-Kanal, unabhängig von Shopwares globaler Prod-Schwelle (Standard: nur "error" landet in var/log/prod*.log) -->
+        <service id="wsc_bot_tracking.log_handler" class="Monolog\Handler\RotatingFileHandler">
+            <argument>%kernel.logs_dir%/wsc_bot_tracking-%kernel.environment%.log</argument>
+            <argument>14</argument>
+            <argument>debug</argument>
+        </service>
+
+        <service id="wsc_bot_tracking.logger" class="Monolog\Logger">
+            <argument>wsc_bot_tracking</argument>
+            <argument type="collection">
+                <argument type="service" id="wsc_bot_tracking.log_handler"/>
+            </argument>
+        </service>
+
+        <service id="WSC\WSCPluginSWDatalayerGA4Matomo\Service\ChatbotUserAgentMatcher"/>
+
+        <service id="WSC\WSCPluginSWDatalayerGA4Matomo\Service\MatomoChatbotTracker">
+            <argument key="$logger" type="service" id="wsc_bot_tracking.logger"/>
+        </service>
+
+        <service id="WSC\WSCPluginSWDatalayerGA4Matomo\Subscriber\BotTrackingSubscriber">
+            <argument type="service" id="WSC\WSCPluginSWDatalayerGA4Matomo\Service\MatomoChatbotTracker"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <!-- Erzwingt einen Cache-Miss für erkannte KI-Chatbots in Shopwares eigenem HTTP-Cache,
+             da MatomoChatbotTracker (kernel.terminate) bei einem Cache-Treffer sonst nie läuft -->
+        <service id="WSC\WSCPluginSWDatalayerGA4Matomo\Subscriber\HttpCacheBypassSubscriber">
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <service id="WSC\WSCPluginSWDatalayerGA4Matomo\Controller\DebugSnapshotController" public="true">
+            <tag name="controller.service_arguments"/>
+        </service>
+
+    </services>
+</container>

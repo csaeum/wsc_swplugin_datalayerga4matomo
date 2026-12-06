@@ -1,0 +1,25 @@
+{
+  "base": "/bundles/wscpluginswdatalayerga4matomo/administration/",
+  "entryPoints": {
+    "w-s-c-plugin-s-w-datalayer-g-a4-matomo": {
+      "css": [
+        "/bundles/wscpluginswdatalayerga4matomo/administration/assets/w-s-c-plugin-s-w-datalayer-g-a4-matomo-BKpYsN9U.css"
+      ],
+      "dynamic": [],
+      "js": [
+        "/bundles/wscpluginswdatalayerga4matomo/administration/assets/w-s-c-plugin-s-w-datalayer-g-a4-matomo-DhkGl5o_.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.1.0",
+    7,
+    1,
+    0
+  ],
+  "viteServer": null
+}

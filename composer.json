@@ -1,0 +1,27 @@
+{
+    "name": "wsc/wsc-plugin-sw-datalayer-ga4-matomo",
+    "description": "WSC | Google / Matomo Tag Manager - Datalayer",
+    "type": "shopware-platform-plugin",
+    "version": "1.5.11",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "shopware/core": "~6.7.0"
+    },
+    "extra": {
+        "shopware-plugin-class": "WSC\\WSCPluginSWDatalayerGA4Matomo\\WSCPluginSWDatalayerGA4Matomo",
+        "label": {
+            "de-DE": "WSC | Google / Matomo Tag Manager - Datalayer",
+            "en-GB": "WSC | Google / Matomo Tag Manager - Datalayer"
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "WSC\\WSCPluginSWDatalayerGA4Matomo\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "WSC\\WSCPluginSWDatalayerGA4Matomo\\Tests\\": "tests/"
+        }
+    }
+}

@@ -1,0 +1,22 @@
+.wsc-datalayer-event-config-detail {
+    &__info {
+        margin-bottom: 16px;
+    }
+
+    &__field-container {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+        min-height: 520px;
+    }
+
+    &__field-tree {
+        width: 450px;
+        flex-shrink: 0;
+    }
+
+    &__field-detail {
+        flex: 1;
+        min-width: 0;
+    }
+}

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<routes xmlns="http://symfony.com/schema/routing"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://symfony.com/schema/routing
+        https://symfony.com/schema/routing/routing-1.0.xsd">
+
+    <route id="api.action.wsc_datalayer.snapshots"
+           path="/api/_action/wsc-datalayer/snapshots"
+           controller="WSC\WSCPluginSWDatalayerGA4Matomo\Controller\DebugSnapshotController::list">
+        <default key="_routeScope">
+            <list>
+                <string>api</string>
+            </list>
+        </default>
+    </route>
+
+    <route id="api.action.wsc_datalayer.variables"
+           path="/api/_action/wsc-datalayer/variables"
+           controller="WSC\WSCPluginSWDatalayerGA4Matomo\Controller\DebugSnapshotController::variables">
+        <default key="_routeScope">
+            <list>
+                <string>api</string>
+            </list>
+        </default>
+    </route>
+
+    <route id="api.action.wsc_datalayer.snapshots.clear"
+           path="/api/_action/wsc-datalayer/snapshots/clear"
+           methods="POST"
+           controller="WSC\WSCPluginSWDatalayerGA4Matomo\Controller\DebugSnapshotController::clear">
+        <default key="_routeScope">
+            <list>
+                <string>api</string>
+            </list>
+        </default>
+    </route>
+
+    <route id="frontend.wsc_datalayer.snapshots.ingest"
+           path="/wsc-datalayer/snapshots/ingest"
+           methods="POST"
+           controller="WSC\WSCPluginSWDatalayerGA4Matomo\Controller\DebugSnapshotController::ingest">
+        <default key="_routeScope">
+            <list>
+                <string>storefront</string>
+            </list>
+        </default>
+        <default key="XmlHttpRequest">true</default>
+    </route>
+
+</routes>

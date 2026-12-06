@@ -1,0 +1,26 @@
+{% sw_extends '@Storefront/storefront/base.html.twig' %}
+
+{% block base_noscript %}
+    {{ parent() }}
+    {% set googleDataLayerEnabled = config('WSCPluginSWDatalayerGA4Matomo.config.wscDataLayerGoogle') %}
+    {% if googleDataLayerEnabled %}
+        {% if config('WSCPluginSWDatalayerGA4Matomo.config.wscGoogleGTMEnabled') %}
+            {% sw_include '@WSCPluginSWDatalayerGA4Matomo/storefront/component/datalayer/gtm-noscript.html.twig' %}
+        {% endif %}
+    {% endif %}
+{% endblock %}
+
+{% block base_body_script %}
+    {{ parent() }}
+    {# Events laufen, sobald IRGENDEIN Tool aktiv ist – nicht nur Google. #}
+    {% set dataLayerActive = config('WSCPluginSWDatalayerGA4Matomo.config.wscDataLayerGoogle')
+        or config('WSCPluginSWDatalayerGA4Matomo.config.enableMatomo')
+        or config('WSCPluginSWDatalayerGA4Matomo.config.enableOpenpanel')
+        or config('WSCPluginSWDatalayerGA4Matomo.config.enableOpenreplay') %}
+    {% if dataLayerActive %}
+        {% sw_include '@WSCPluginSWDatalayerGA4Matomo/storefront/component/datalayer/init.html.twig' %}
+        {% sw_include '@WSCPluginSWDatalayerGA4Matomo/storefront/component/datalayer/events.html.twig' %}
+        {% sw_include '@WSCPluginSWDatalayerGA4Matomo/storefront/component/datalayer/search.html.twig' %}
+        {% sw_include '@WSCPluginSWDatalayerGA4Matomo/storefront/component/datalayer/user-data.html.twig' %}
+    {% endif %}
+{% endblock %}

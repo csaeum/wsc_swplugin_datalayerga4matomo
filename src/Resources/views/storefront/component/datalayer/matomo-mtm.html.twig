@@ -1,0 +1,31 @@
+{% set enableMatomo = config('WSCPluginSWDatalayerGA4Matomo.config.enableMatomo') %}
+{% set matomoTagManagerId = config('WSCPluginSWDatalayerGA4Matomo.config.matomoTagManagerId')|default('')|trim %}
+{% set matomoTagManagerUrl = config('WSCPluginSWDatalayerGA4Matomo.config.matomoTagManagerUrl')|default('')|trim('/') %}
+{% set debugEnabled = config('WSCPluginSWDatalayerGA4Matomo.config.wscDataLayerDebug') %}
+
+{# Matomo serves the container script as "container_<id>.js". Accept the raw id
+   (e.g. "RCPlk9wB") as well as the already-prefixed form and normalize it. #}
+{% set matomoContainerFile = matomoTagManagerId starts with 'container_' ? matomoTagManagerId : 'container_' ~ matomoTagManagerId %}
+
+{% if (enableMatomo == true or enableMatomo == 'true') and matomoTagManagerId and matomoTagManagerUrl %}
+<script>
+(function() {
+    'use strict';
+
+    window._mtm = window._mtm || [];
+    window._mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start'});
+
+    var d = document;
+    var g = d.createElement('script');
+    var s = d.getElementsByTagName('script')[0];
+
+    g.async = true;
+    g.src = '{{ matomoTagManagerUrl|e('js') }}/js/{{ matomoContainerFile|e('js') }}.js';
+    s.parentNode.insertBefore(g, s);
+
+    {% if debugEnabled %}
+    console.log('[WSC DataLayer] Matomo MTM loaded:', '{{ matomoTagManagerId|e('js') }}');
+    {% endif %}
+})();
+</script>
+{% endif %}
