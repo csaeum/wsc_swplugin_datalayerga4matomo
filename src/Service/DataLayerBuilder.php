@@ -553,7 +553,7 @@ class DataLayerBuilder
      * (je Staffel ein Eintrag). `calculatedPrice` enthält dann nicht den angezeigten
      * Preis. Ohne erweiterte Preise bleibt `calculatedPrice` maßgeblich.
      */
-    private function resolveDisplayedPrice(SalesChannelProductEntity $product): ?CalculatedPrice
+    private function resolveDisplayedPrice(SalesChannelProductEntity $product): CalculatedPrice
     {
         $tiers = $product->getCalculatedPrices();
 
