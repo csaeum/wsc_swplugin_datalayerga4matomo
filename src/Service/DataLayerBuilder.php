@@ -455,7 +455,7 @@ class DataLayerBuilder
         ];
 
         if ($product instanceof SalesChannelProductEntity) {
-            $calculatedPrice = $product->getCalculatedPrice();
+            $calculatedPrice = $this->resolveDisplayedPrice($product);
             if ($calculatedPrice !== null) {
                 $item['price'] = $this->roundMoney($calculatedPrice->getUnitPrice());
 
@@ -544,6 +544,33 @@ class DataLayerBuilder
     private function roundMoney(float $value): float
     {
         return round($value, 2);
+    }
+
+    /**
+     * Liefert den Preis, den der Shop für die Menge 1 anzeigt und berechnet.
+     *
+     * Bei erweiterten Preisen (Regel-/Staffelpreise) liegt er in `calculatedPrices`
+     * (je Staffel ein Eintrag). `calculatedPrice` enthält dann nicht den angezeigten
+     * Preis. Ohne erweiterte Preise bleibt `calculatedPrice` maßgeblich.
+     */
+    private function resolveDisplayedPrice(SalesChannelProductEntity $product): CalculatedPrice
+    {
+        $tiers = $product->getCalculatedPrices();
+
+        if ($tiers->count() > 0) {
+            $first = null;
+            foreach ($tiers as $tier) {
+                if ($first === null || $tier->getQuantity() < $first->getQuantity()) {
+                    $first = $tier;
+                }
+            }
+
+            if ($first !== null) {
+                return $first;
+            }
+        }
+
+        return $product->getCalculatedPrice();
     }
 
     /**
