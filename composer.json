@@ -2,7 +2,7 @@
     "name": "wsc/wsc-plugin-sw-datalayer-ga4-matomo",
     "description": "WSC | Google / Matomo Tag Manager - Datalayer",
     "type": "shopware-platform-plugin",
-    "version": "2026.12.3",
+    "version": "2026.12.4",
     "license": "AGPL-3.0-or-later",
     "authors": [
         {
